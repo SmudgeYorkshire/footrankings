@@ -1,7 +1,7 @@
 team,alias,opta_rating,opta_scrape_alias
 Zenit,Zenit Saint Petersburg,86.6,
 Krasnodar,FC Krasnodar,84.2,
-Spartak Moskva,Spartak Moscow,83.7,Spartak M
+Spartak Moskva,Spartak Moscow,83.5,Spartak M
 CSKA Moskva,CSKA Moscow,80.8,CSKA
 Dinamo Moskva,Dynamo,83.1,Dinamo M
 Lokomotiv Moskva,Lokomotiv,77.6,Lokomotiv M
@@ -13,5 +13,5 @@ Dinamo Makhachkala,Dynamo Makhachkala,76.2,Dinamo Makh.
 Krylya Sovetov,Krylia Sovetov,77.4,Krylya
 Rodina Moskva,,74.9,Rodina
 Orenburg,FC Orenburg,76.5,
-Fakel,,74.2,
+Fakel,,74.5,
 Akron,Akron Tolyatti,74.0,
