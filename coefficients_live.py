@@ -513,6 +513,55 @@ def _compute_live_club_points(key: str) -> dict[str, float]:
 
 
 @st.cache_data(ttl=60, show_spinner=False)
+def _compute_pre_league_phase_club_points(key: str) -> dict[str, float]:
+    """Real UEFA coefficient MATCH points earned so far this season from
+    qualifying-round fixtures only (Q1-Q3 + the Play-off round), per CLUB
+    -- no bonus, no League Phase. The per-club analogue of country_
+    ranking_simulator.real_points_from_played (which returns the same
+    thing aggregated by country instead).
+
+    Exists so predicted_club_coefficients() has a "real" base that's
+    additive with, not overlapping, its own simulated component: that
+    simulation (cached_league_phase_simulation) replays EVERY League
+    Phase match as a FULL SEASON total (real results injected for ones
+    already played, the rest simulated) -- using _compute_live_club_
+    points (every round, all stages, PLUS bonus) as the "real" base on
+    top of that would double-count every League Phase match already
+    played, and any bonus already credited, a second time. This is
+    exactly the bug real_points_from_played's own docstring documents
+    fixing at the country level (2026-10-13) -- the per-club function
+    was built later and never got the same fix, caught live 2026-11-30
+    (Shakhtar Donetsk: 9.000 real points, bound for Champions League
+    elimination, showing an inflated 20.287 predicted total)."""
+    points: dict[str, float] = {}
+
+    def add(club, amount):
+        if club:
+            points[club] = points.get(club, 0.0) + amount
+
+    for comp_name in EUROPEAN_COMPETITIONS:
+        played, _ = _fetch_comp_fixtures(comp_name, key)
+        for f in played:
+            if f.get("strRound") not in _QUALIFYING_ROUNDS:
+                continue
+            hs, aws = f.get("intHomeScore"), f.get("intAwayScore")
+            if hs in (None, "") or aws in (None, ""):
+                continue
+            hs, aws = int(hs), int(aws)
+            win_pts, draw_pts = _round_points(f.get("strRound", ""))
+            home, away = f.get("strHomeTeam", ""), f.get("strAwayTeam", "")
+            if hs > aws:
+                add(home, win_pts)
+            elif aws > hs:
+                add(away, win_pts)
+            else:
+                add(home, draw_pts)
+                add(away, draw_pts)
+
+    return points
+
+
+@st.cache_data(ttl=60, show_spinner=False)
 def club_five_year_current_points(key: str) -> dict[str, float]:
     """{canonical CLUB_BASELINE club name: real 5-year total RIGHT NOW} --
     22/23-25/26 (frozen baseline) + this season's own points already
@@ -845,17 +894,37 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
     5-year history (resolved per club via _canonical_club_name above).
 
     Columns: country, five_yr_rank (rank by five_yr_current, ties broken by
-    club name), current_points (this season, 26/27, real/already earned),
-    five_yr_current (22/23-25/26 baseline + current_points -- the club's
-    real UEFA 5-year standing as of right now), predicted_additional (mean
-    over n_sim of simulated remaining 26/27 points -- 0.0 for a club with
-    no further fixtures, e.g. already eliminated, since such a club simply
-    never appears in any of the simulated per-club point arrays),
-    predicted_total (current_points + predicted_additional, i.e. the full
-    projected 26/27 season alone), five_yr_predicted (22/23-25/26 baseline
-    + predicted_total -- the projected 5-year standing once this season
-    finishes). Sorted by five_yr_current descending, matching kassiesa.net's
-    own "5-Year Club Ranking" ordering rather than this season alone.
+    club name), current_points (this season, 26/27, real/already earned --
+    every round, including any bonus already credited), five_yr_current
+    (22/23-25/26 baseline + current_points -- the club's real UEFA 5-year
+    standing as of right now), predicted_additional (mean over n_sim of
+    simulated remaining 26/27 points -- 0.0 for a club with no further
+    fixtures, e.g. already eliminated, since such a club simply never
+    appears in any of the simulated per-club point arrays), predicted_total
+    (pre_league_phase_points + predicted_additional -- NOT current_points +
+    predicted_additional, see below), five_yr_predicted (22/23-25/26
+    baseline + predicted_total -- the projected 5-year standing once this
+    season finishes). Sorted by five_yr_current descending, matching
+    kassiesa.net's own "5-Year Club Ranking" ordering rather than this
+    season alone.
+
+    predicted_total is deliberately NOT current_points + predicted_
+    additional: predicted_additional comes from cached_league_phase_
+    simulation, which replays EVERY League Phase match as a FULL SEASON
+    total (real results injected for whichever are already played, the
+    rest simulated) -- current_points (_compute_live_club_points, every
+    round INCLUDING League Phase, plus bonus) already covers that same
+    ground, so adding both would double-count every League Phase match
+    already played, and any bonus already credited, a second time.
+    Confirmed as a real bug live 2026-11-30 (Shakhtar Donetsk: 9.000
+    real points, bound for Champions League elimination, showing an
+    inflated 20.287 predicted total) -- the exact same bug country_
+    ranking_simulator.real_points_from_played's own docstring documents
+    fixing at the country level back on 2026-10-13, just never applied
+    here. predicted_total instead starts from _compute_pre_league_phase_
+    club_points (qualifying rounds only, no League Phase, no bonus --
+    the per-club analogue of real_points_from_played), which is additive
+    with predicted_additional rather than overlapping it.
 
     warnings is passed straight through from predicted_country_ranking --
     same meaning (a competition whose League Phase field isn't fully known
@@ -863,6 +932,7 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
     predicted_additional=0.0 rather than a fabricated number)."""
     _pred_table, warnings, simulated_club_points, club_country = predicted_country_ranking()
     current_raw = _compute_live_club_points(_API_KEY)
+    qualifying_raw = _compute_pre_league_phase_club_points(_API_KEY)
 
     predicted_raw: dict[str, float] = {}
     for comp_points in simulated_club_points:
@@ -875,12 +945,16 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
     # _canonical_club_name's own docstring). Without this, the same real
     # club's points silently split across two rows instead of summing.
     current: dict[str, float] = {}
+    qualifying: dict[str, float] = {}
     country_by_canonical: dict[str, str] = {}
     for club, pts in current_raw.items():
         canon = _canonical_club_name(club)
         current[canon] = current.get(canon, 0.0) + pts
         if club_country.get(club):
             country_by_canonical.setdefault(canon, club_country[club])
+    for club, pts in qualifying_raw.items():
+        canon = _canonical_club_name(club)
+        qualifying[canon] = qualifying.get(canon, 0.0) + pts
     predicted_additional: dict[str, float] = {}
     for club, pts in predicted_raw.items():
         canon = _canonical_club_name(club)
@@ -893,7 +967,7 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
     for club in clubs:
         cur = current.get(club, 0.0)
         pred_add = predicted_additional.get(club, 0.0)
-        pred_total = cur + pred_add
+        pred_total = qualifying.get(club, 0.0) + pred_add
         baseline = CLUB_BASELINE.get(club, {})
         baseline_sum = sum(baseline.get(s, 0.0) for s in ("22/23", "23/24", "24/25", "25/26"))
         rows.append({
