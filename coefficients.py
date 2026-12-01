@@ -588,6 +588,14 @@ with tab_club_pred:
 
     _club_rows = []
     for _, _r in _club_pred_df.iterrows():
+        # A club already eliminated in qualifying/play-offs without ever
+        # reaching a League Phase has a settled, final season -- qualifying
+        # is fully decided for everyone up front, so there's no "still to
+        # be confirmed" state left. predicted_total/five_yr_predicted are
+        # already equal to current_points/five_yr_current for these rows
+        # (see predicted_club_coefficients' own docstring); show "X" rather
+        # than repeating the same number as if it were still a projection.
+        _done = not _r["reached_league_phase"]
         _club_rows.append({
             "5-Year Ranking": _r["five_yr_rank"],
             "Flag": _flag_url(_r["country"]) if _r["country"] else "",
@@ -595,8 +603,8 @@ with tab_club_pred:
             "Country": _r["country"],
             "Current Points (5-year)": _r["five_yr_current"],
             "Current Points 26/27": _r["current_points"],
-            "Predicted Points 26/27": _r["predicted_total"],
-            "Predicted Total Points (5-year)": _r["five_yr_predicted"],
+            "Predicted Points 26/27": "X" if _done else f"{_r['predicted_total']:.3f}",
+            "Predicted Total Points (5-year)": "X" if _done else f"{_r['five_yr_predicted']:.3f}",
         })
     _club_pred_display = pd.DataFrame(_club_rows)
     st.dataframe(
@@ -617,13 +625,16 @@ with tab_club_pred:
                 "Current Points 26/27", format="%.3f", width="small",
                 help="This season (2026/27) alone, real points already earned.",
             ),
-            "Predicted Points 26/27": st.column_config.NumberColumn(
-                "Predicted Points 26/27", format="%.3f", width="small",
-                help="This season (2026/27) alone, projected to the end of the season.",
+            "Predicted Points 26/27": st.column_config.TextColumn(
+                "Predicted Points 26/27", width="small",
+                help="This season (2026/27) alone, projected to the end of the season. "
+                     "\"X\" means the club is already eliminated without reaching a League "
+                     "Phase -- a settled fact, not a projection, and equal to Current Points 26/27.",
             ),
-            "Predicted Total Points (5-year)": st.column_config.NumberColumn(
-                "Predicted Total Points (5-year)", format="%.3f", width="small",
-                help="22/23-25/26 (frozen) + Predicted Points 26/27 -- the projected 5-year standing once this season finishes.",
+            "Predicted Total Points (5-year)": st.column_config.TextColumn(
+                "Predicted Total Points (5-year)", width="small",
+                help="22/23-25/26 (frozen) + Predicted Points 26/27 -- the projected 5-year standing "
+                     "once this season finishes. \"X\" means already final, equal to Current Points (5-year).",
             ),
         },
         width="content", hide_index=True, height=min(len(_club_pred_display), 20) * 35 + 38,

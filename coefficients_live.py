@@ -55,6 +55,101 @@ _FULL_POINTS = (2.0, 1.0)
 # D.5(a): bonus points per knockout stage reached, by competition.
 _BONUS_PER_STAGE = {"Champions League": 1.5, "Europa League": 1.0, "Conference League": 0.5}
 
+# D.4.1a/D.4.2a/D.4.3a -- confirmed 2026-12-01 against UEFA's own official
+# explainer (uefa.com/nationalassociations/uefarankings/club/about/), after
+# kassiesa.net showed a materially different number for several clubs than
+# this site's own per-leg sum: a club ELIMINATED in qualifying/play-offs
+# (i.e. one that never reaches ANY competition's League Phase this season)
+# does NOT get its individual qualifying legs' win/draw/loss points summed
+# at all -- it gets a single FLAT award based on the DEEPEST round it
+# reached, regardless of which competition's bracket that round was
+# nominally under (a club cascading Champions League -> Europa League ->
+# Conference League qualifying is still one continuous journey for this
+# purpose). Verified against 3 real clubs: Shamrock Rovers (eliminated in
+# a play-off round, after cascading through 2 competitions -- 2.500, not
+# the 3.500 summing every leg gave), Ararat-Armenia and Levski Sofia (both
+# reached a League Phase after cascading -- see _LEAGUE_PHASE_GUARANTEED_
+# MIN below for why their qualifying points don't matter at all once that
+# happens).
+_ELIMINATION_AWARD_ROUND_DEPTH = {
+    "1st Qualifying Round": 1, "2nd Qualifying Round": 2, "3rd Qualifying Round": 3,
+}  # the Play-off round (either spelling) is depth 4 -- see _round_depth
+_ELIMINATION_AWARD_BY_DEPTH = {1: 1.0, 2: 1.5, 3: 2.0, 4: 2.5}
+
+# D.4.2c/D.4.3c -- a club that DOES reach a League Phase (in its original
+# competition or a lower one after cascading) has ALL its qualifying/
+# play-off points discarded entirely -- not even the flat award above,
+# nothing -- replaced by its real League Phase match points, floored at a
+# guaranteed minimum specific to each competition. Explicitly NOT applied
+# to the Champions League (no guaranteed minimum exists there) and
+# explicitly NOT part of the association/country coefficient calculation
+# (confirmed on the same UEFA page) -- club-level only.
+_LEAGUE_PHASE_GUARANTEED_MIN = {"Champions League": 0.0, "Europa League": 3.0, "Conference League": 2.5}
+
+
+def _round_depth(round_str: str) -> int | None:
+    """1-4 for a qualifying/play-off round (see _ELIMINATION_AWARD_BY_
+    DEPTH), None for anything else (League Stage, knockout rounds, or an
+    unrecognized label)."""
+    if round_str in _ELIMINATION_AWARD_ROUND_DEPTH:
+        return _ELIMINATION_AWARD_ROUND_DEPTH[round_str]
+    if round_str in _PLAYOFF_ROUND_NAMES:
+        return 4
+    return None
+
+
+def _club_league_phase_comp(key: str) -> dict[str, str]:
+    """{club: comp_name} for whichever ONE of the 3 competitions a club
+    has reached the League Phase in this season (has a League Stage
+    round fixture, played or still scheduled -- reaching the League
+    Phase publishes its full fixture list immediately, so this is known
+    well before any of those games are actually played)."""
+    result: dict[str, str] = {}
+    for comp_name in EUROPEAN_COMPETITIONS:
+        played, remaining = _fetch_comp_fixtures(comp_name, key)
+        for f in played + remaining:
+            if _is_league_stage(f.get("strRound", "")):
+                for side in ("strHomeTeam", "strAwayTeam"):
+                    t = f.get(side)
+                    if t:
+                        result.setdefault(t, comp_name)
+    return result
+
+
+def _deepest_elimination_round(key: str) -> dict[str, int]:
+    """{club: depth (1-4)} for every club whose LAST fully-decided
+    qualifying/play-off tie this season (across all 3 competitions, since
+    a club cascading down competitions is still the same continuous
+    qualifying journey for this purpose) ended in defeat -- i.e.
+    genuinely eliminated, not merely awaiting its next tie. A club that
+    WON its deepest completed tie (whether its next one hasn't been
+    decided yet, or it went on to reach a League Phase) is deliberately
+    NOT included here -- see _club_league_phase_comp for that case, and
+    "still awaiting its next tie" correctly contributes nothing yet
+    either way (nothing in UEFA's own rules is final until an outcome
+    is)."""
+    deepest: dict[str, tuple[int, bool]] = {}  # club -> (depth, lost_it)
+    for comp_name in EUROPEAN_COMPETITIONS:
+        played, remaining = _fetch_comp_fixtures(comp_name, key)
+        played_ids = {f.get("idEvent") for f in played}
+        by_round: dict[int, list[dict]] = {}
+        for f in played + remaining:
+            depth = _round_depth(f.get("strRound", ""))
+            if depth is not None:
+                by_round.setdefault(depth, []).append(f)
+        for depth, fixtures in by_round.items():
+            for legs in _group_ties(fixtures):
+                winner, loser = _tie_result(legs, played_ids)
+                if winner is None:
+                    continue
+                for club, lost in ((winner, False), (loser, True)):
+                    if not club:
+                        continue
+                    prev = deepest.get(club)
+                    if prev is None or depth >= prev[0]:
+                        deepest[club] = (depth, lost)
+    return {club: depth for club, (depth, lost) in deepest.items() if lost}
+
 # UEFA Article 18.01's real League Phase tiebreak order (no head-to-head --
 # confirmed live 2026-11-25 against documents.uefa.com). Must stay in sync
 # with european.py's own _LEAGUE_PHASE_TIEBREAKERS -- duplicated rather than
@@ -472,35 +567,83 @@ def _compute_round_reached_bonus(key: str) -> dict[str, float]:
     return bonus
 
 
+def _club_league_phase_match_points(key: str) -> dict[str, float]:
+    """Real League Phase match points per club (full rate, 2/1/0) --
+    raw, not yet floored at the per-competition guaranteed minimum (see
+    _LEAGUE_PHASE_GUARANTEED_MIN) and not cached on its own since both
+    callers below already cache around it."""
+    points: dict[str, float] = {}
+    for comp_name in EUROPEAN_COMPETITIONS:
+        played, _ = _fetch_comp_fixtures(comp_name, key)
+        for f in played:
+            if not _is_league_stage(f.get("strRound", "")):
+                continue
+            hs, aws = f.get("intHomeScore"), f.get("intAwayScore")
+            if hs in (None, "") or aws in (None, ""):
+                continue
+            hs, aws = int(hs), int(aws)
+            home, away = f.get("strHomeTeam", ""), f.get("strAwayTeam", "")
+            if hs > aws:
+                points[home] = points.get(home, 0.0) + 2.0
+            elif aws > hs:
+                points[away] = points.get(away, 0.0) + 2.0
+            else:
+                points[home] = points.get(home, 0.0) + 1.0
+                points[away] = points.get(away, 0.0) + 1.0
+    return points
+
+
 @st.cache_data(ttl=60, show_spinner=False)
 def _compute_live_club_points(key: str) -> dict[str, float]:
-    """Total points earned by each CLUB this season — match points plus
-    both bonus types. The per-club breakdown feeding both the country
-    coefficient (aggregated below) and the Predicted Club Coefficients tab
-    (coefficients.py), which needs exactly this granularity and previously
-    had no way to get it short of re-deriving it from scratch."""
+    """Total points earned by each CLUB this season — D.4 match points
+    (per the rules below, NOT a plain sum of every fixture's own win/
+    draw/loss) plus both D.5 bonus types. The per-club breakdown feeding
+    both the country coefficient (aggregated below) and the Predicted
+    Club Coefficients tab (coefficients.py).
+
+    D.4 match points are NOT "every qualifying leg's own result, summed,
+    at a halved rate" the way this function (and the country-level
+    calculation) used to assume -- confirmed live 2026-12-01 against
+    UEFA's own official explainer (uefa.com/nationalassociations/
+    uefarankings/club/about/), after kassiesa.net showed materially
+    different numbers for several clubs:
+
+      - A club that reaches a League Phase this season (in its original
+        competition or a lower one after cascading) has ALL its
+        qualifying/play-off points discarded entirely (D.4.2c/D.4.3c)
+        -- its match-point contribution is PURELY its real League Phase
+        points, floored at that competition's guaranteed minimum (see
+        _LEAGUE_PHASE_GUARANTEED_MIN).
+      - A club that's eliminated in qualifying/play-offs WITHOUT ever
+        reaching a League Phase gets a single FLAT award based on the
+        deepest round it reached (_ELIMINATION_AWARD_BY_DEPTH), not a
+        sum of its individual leg results.
+      - A club still mid-tie (not yet eliminated, not yet in a League
+        Phase) contributes nothing from qualifying yet -- nothing is
+        final until an outcome is.
+
+    This is CLUB-level only -- the association/country coefficient
+    calculation has no such tables (confirmed on the same UEFA page: its
+    own country explainer uses plain per-match points throughout, and
+    explicitly excludes the guaranteed minimum), so country_ranking_
+    simulator.real_points_from_played and this module's own country-
+    level weekly/daily aggregations are correctly UNCHANGED."""
     points: dict[str, float] = {}
 
     def add(club, amount):
         if club:
             points[club] = points.get(club, 0.0) + amount
 
-    for comp_name in EUROPEAN_COMPETITIONS:
-        played, _ = _fetch_comp_fixtures(comp_name, key)
-        for f in played:
-            hs, aws = f.get("intHomeScore"), f.get("intAwayScore")
-            if hs in (None, "") or aws in (None, ""):
-                continue
-            hs, aws = int(hs), int(aws)
-            win_pts, draw_pts = _round_points(f.get("strRound", ""))
-            home, away = f.get("strHomeTeam", ""), f.get("strAwayTeam", "")
-            if hs > aws:
-                add(home, win_pts)
-            elif aws > hs:
-                add(away, win_pts)
-            else:
-                add(home, draw_pts)
-                add(away, draw_pts)
+    league_phase_comp = _club_league_phase_comp(key)
+    league_phase_raw = _club_league_phase_match_points(key)
+    for club, comp_name in league_phase_comp.items():
+        floor = _LEAGUE_PHASE_GUARANTEED_MIN.get(comp_name, 0.0)
+        add(club, max(league_phase_raw.get(club, 0.0), floor))
+
+    for club, depth in _deepest_elimination_round(key).items():
+        if club in league_phase_comp:
+            continue  # all qualifying/play-off points discarded once a League Phase is reached
+        add(club, _ELIMINATION_AWARD_BY_DEPTH.get(depth, 0.0))
 
     for club, amount in _compute_round_reached_bonus(key).items():
         add(club, amount)
@@ -514,51 +657,22 @@ def _compute_live_club_points(key: str) -> dict[str, float]:
 
 @st.cache_data(ttl=60, show_spinner=False)
 def _compute_pre_league_phase_club_points(key: str) -> dict[str, float]:
-    """Real UEFA coefficient MATCH points earned so far this season from
-    qualifying-round fixtures only (Q1-Q3 + the Play-off round), per CLUB
-    -- no bonus, no League Phase. The per-club analogue of country_
-    ranking_simulator.real_points_from_played (which returns the same
-    thing aggregated by country instead).
-
-    Exists so predicted_club_coefficients() has a "real" base that's
-    additive with, not overlapping, its own simulated component: that
-    simulation (cached_league_phase_simulation) replays EVERY League
-    Phase match as a FULL SEASON total (real results injected for ones
-    already played, the rest simulated) -- using _compute_live_club_
-    points (every round, all stages, PLUS bonus) as the "real" base on
-    top of that would double-count every League Phase match already
-    played, and any bonus already credited, a second time. This is
-    exactly the bug real_points_from_played's own docstring documents
-    fixing at the country level (2026-10-13) -- the per-club function
-    was built later and never got the same fix, caught live 2026-11-30
-    (Shakhtar Donetsk: 9.000 real points, bound for Champions League
-    elimination, showing an inflated 20.287 predicted total)."""
-    points: dict[str, float] = {}
-
-    def add(club, amount):
-        if club:
-            points[club] = points.get(club, 0.0) + amount
-
-    for comp_name in EUROPEAN_COMPETITIONS:
-        played, _ = _fetch_comp_fixtures(comp_name, key)
-        for f in played:
-            if f.get("strRound") not in _QUALIFYING_ROUNDS:
-                continue
-            hs, aws = f.get("intHomeScore"), f.get("intAwayScore")
-            if hs in (None, "") or aws in (None, ""):
-                continue
-            hs, aws = int(hs), int(aws)
-            win_pts, draw_pts = _round_points(f.get("strRound", ""))
-            home, away = f.get("strHomeTeam", ""), f.get("strAwayTeam", "")
-            if hs > aws:
-                add(home, win_pts)
-            elif aws > hs:
-                add(away, win_pts)
-            else:
-                add(home, draw_pts)
-                add(away, draw_pts)
-
-    return points
+    """Real D.4 points a club has earned toward its season coefficient
+    from being ELIMINATED in qualifying/play-offs (the flat award by
+    deepest round reached -- see _compute_live_club_points' own
+    docstring for the full story), for clubs that never reach a League
+    Phase. 0.0 (i.e. absent) for a club that DOES reach a League Phase
+    this season -- ALL its qualifying/play-off points are discarded once
+    that happens, matching what predicted_additional's own full-season
+    League-Phase simulation already accounts for -- additive, not
+    overlapping, unlike using _compute_live_club_points's full total
+    here would be."""
+    league_phase_comp = _club_league_phase_comp(key)
+    return {
+        club: _ELIMINATION_AWARD_BY_DEPTH.get(depth, 0.0)
+        for club, depth in _deepest_elimination_round(key).items()
+        if club not in league_phase_comp
+    }
 
 
 @st.cache_data(ttl=60, show_spinner=False)
@@ -904,8 +1018,14 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
     (pre_league_phase_points + predicted_additional -- NOT current_points +
     predicted_additional, see below), five_yr_predicted (22/23-25/26
     baseline + predicted_total -- the projected 5-year standing once this
-    season finishes). Sorted by five_yr_current descending, matching
-    kassiesa.net's own "5-Year Club Ranking" ordering rather than this
+    season finishes), reached_league_phase (False once a club is eliminated
+    in qualifying/play-offs without reaching any League Phase -- a settled
+    fact for the whole season, not a simulation guess, since this site's own
+    predicted_total/five_yr_predicted for such a club are already final and
+    equal to current_points/five_yr_current; callers should display those as
+    "X" rather than a number for any row where this is False). Sorted by
+    five_yr_current descending, matching kassiesa.net's own "5-Year Club
+    Ranking" ordering rather than this
     season alone.
 
     predicted_total is deliberately NOT current_points + predicted_
@@ -922,9 +1042,13 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
     ranking_simulator.real_points_from_played's own docstring documents
     fixing at the country level back on 2026-10-13, just never applied
     here. predicted_total instead starts from _compute_pre_league_phase_
-    club_points (qualifying rounds only, no League Phase, no bonus --
-    the per-club analogue of real_points_from_played), which is additive
-    with predicted_additional rather than overlapping it.
+    club_points -- which, since 2026-12-01, is 0.0 for any club that
+    reaches a League Phase (see _compute_live_club_points' own docstring
+    for the full D.4 story: qualifying/play-off points are discarded
+    entirely once that happens, not summed) and the flat elimination
+    award for one that doesn't -- additive with predicted_additional
+    rather than overlapping it, and also floored at the same per-
+    competition guaranteed minimum current_points itself gets.
 
     warnings is passed straight through from predicted_country_ranking --
     same meaning (a competition whose League Phase field isn't fully known
@@ -933,6 +1057,7 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
     _pred_table, warnings, simulated_club_points, club_country = predicted_country_ranking()
     current_raw = _compute_live_club_points(_API_KEY)
     qualifying_raw = _compute_pre_league_phase_club_points(_API_KEY)
+    league_phase_comp_raw = _club_league_phase_comp(_API_KEY)
 
     predicted_raw: dict[str, float] = {}
     for comp_points in simulated_club_points:
@@ -955,6 +1080,9 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
     for club, pts in qualifying_raw.items():
         canon = _canonical_club_name(club)
         qualifying[canon] = qualifying.get(canon, 0.0) + pts
+    league_phase_comp: dict[str, str] = {}
+    for club, comp_name in league_phase_comp_raw.items():
+        league_phase_comp[_canonical_club_name(club)] = comp_name
     predicted_additional: dict[str, float] = {}
     for club, pts in predicted_raw.items():
         canon = _canonical_club_name(club)
@@ -968,6 +1096,15 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
         cur = current.get(club, 0.0)
         pred_add = predicted_additional.get(club, 0.0)
         pred_total = qualifying.get(club, 0.0) + pred_add
+        # D.4.2c/D.4.3c's guaranteed minimum (see _compute_live_club_
+        # points' own docstring) applies to the PROJECTED League Phase
+        # total too, not just the real one -- the simulation itself
+        # doesn't know about this floor, so apply it here rather than
+        # risk a predicted total that undershoots what's actually
+        # guaranteed.
+        floor = _LEAGUE_PHASE_GUARANTEED_MIN.get(league_phase_comp.get(club, ""), 0.0)
+        if floor:
+            pred_total = max(pred_total, floor)
         baseline = CLUB_BASELINE.get(club, {})
         baseline_sum = sum(baseline.get(s, 0.0) for s in ("22/23", "23/24", "24/25", "25/26"))
         rows.append({
@@ -978,6 +1115,15 @@ def predicted_club_coefficients() -> tuple[pd.DataFrame, list[str]]:
             "predicted_additional": round(pred_add, 3),
             "predicted_total": round(pred_total, 3),
             "five_yr_predicted": round(baseline_sum + pred_total, 3),
+            # False once a club is eliminated in qualifying/play-offs
+            # without ever reaching a League Phase -- since qualifying is
+            # fully decided for the whole season up front (no club sits in
+            # limbo mid-tie once the real draw/results are in), this is a
+            # fact, not a simulation guess: that club's season in Europe is
+            # over, so predicted_total/five_yr_predicted are already final
+            # (equal to current_points/five_yr_current, not a projection)
+            # and should display as "X" rather than a number.
+            "reached_league_phase": club in league_phase_comp,
         })
     table = pd.DataFrame(rows).sort_values(
         ["five_yr_current", "club"], ascending=[False, True],
