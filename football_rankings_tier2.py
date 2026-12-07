@@ -16,7 +16,7 @@ from config import LEAGUES_TIER2 as LEAGUES, DEFAULT_N_SIMULATIONS, DEFAULT_HOME
 from api_football_fetcher import ApiFootballClient
 from simulator import simulate_season, fixture_odds, simulate_final_four, simulate_uecl_playoff, simulate_uecl_3team_playoff, simulate_uecl_5team_playoff, simulate_uecl_4team_playoff, simulate_uecl_8team_playoff, position_bounds, exact_position_bounds, cert_value, cert_cell_format, seed_from_key, build_live_odds_lambda_overrides
 from ratings_manager import load_ratings, check_coverage
-from _split_season import get_split_info, conference_fixtures, recompute_conference_standings, compute_full_standings, ensure_full_roster
+from _split_season import get_split_info, conference_fixtures, recompute_conference_standings, compute_full_standings, ensure_full_roster, top_up_remaining_fixtures, split_group_remaining_fixtures
 from league_status import LEAGUE_STATUS
 from historical import fetch_historical_season
 from prob_table import _green_col, _euro_style_cell, _status_style_pred, _status_for_pos
@@ -461,44 +461,6 @@ def _roundrobin_fixtures(teams: list) -> list:
     ]
 
 
-def _top_up_remaining_fixtures(roster: list[dict], played: list[dict], remaining: list[dict],
-                                meetings_per_pair: int) -> list[dict]:
-    """Synthesize any fixtures a league's own `meetings_per_pair` config
-    says should exist but the provider hasn't published yet, and append
-    them to `remaining`. See football_rankings.py's identical function for
-    the full rationale (found via the tier-1 Kosovan Superleague, but the
-    mechanism is opt-in per league via meetings_per_pair, so it's added
-    here too for any tier-2 league that turns out to need it)."""
-    teams = sorted({r["strTeam"] for r in roster if r.get("strTeam")})
-    if len(teams) < 2:
-        return remaining
-
-    meetings: dict[frozenset, int] = {}
-    home_counts: dict[tuple, int] = {}
-    for f in played + remaining:
-        h, a = f.get("strHomeTeam"), f.get("strAwayTeam")
-        if h not in teams or a not in teams:
-            continue
-        pair = frozenset((h, a))
-        meetings[pair] = meetings.get(pair, 0) + 1
-        home_counts[(h, a)] = home_counts.get((h, a), 0) + 1
-
-    synthetic = []
-    for i, t1 in enumerate(teams):
-        for t2 in teams[i + 1:]:
-            missing = meetings_per_pair - meetings.get(frozenset((t1, t2)), 0)
-            if missing <= 0:
-                continue
-            home, away = t1, t2
-            if home_counts.get((t1, t2), 0) > home_counts.get((t2, t1), 0):
-                home, away = t2, t1
-            for _ in range(missing):
-                synthetic.append({"strHomeTeam": home, "strAwayTeam": away})
-                home, away = away, home
-
-    return remaining + synthetic
-
-
 # _euro_style_cell/_status_style_pred/_status_for_pos/_green_col moved to
 # prob_table.py (2026-10-12, byte-identical to football_rankings.py's own
 # copies, which is why they were deduplicated there) -- imported below.
@@ -617,7 +579,7 @@ def fetch_all(lid, ssn, key, league_name_=None):
     _cfg = LEAGUES.get(league_name_, {})
     _meetings_per_pair = _cfg.get("meetings_per_pair")
     if _meetings_per_pair:
-        remaining = _top_up_remaining_fixtures(roster, played, remaining, _meetings_per_pair)
+        remaining = top_up_remaining_fixtures(roster, played, remaining, _meetings_per_pair)
     tiebreakers = _cfg.get("tiebreakers")
     standings = compute_full_standings(roster, played, tiebreakers=tiebreakers) if roster else roster
     return standings, played, remaining, info
@@ -1850,22 +1812,31 @@ def main_content():
     # ── Projections ──────────────────────────────────────────────────────────
     with tab_proj:
         if split_info:
-            # The round-robin fallback below is only for "the provider
-            # hasn't published this group's post-split fixtures yet" --
-            # guarded on the LEAGUE's overall remaining_fixtures (not just
-            # this one group's own slice of it) being non-empty, so it
-            # doesn't also fire once the season has genuinely finished --
-            # see football_rankings.py's identical fix (2026-11-10,
-            # Finnish Veikkausliiga) for the confirmed real bug this closes.
-            champ_fix = conference_fixtures(remaining_fixtures, split_info["champ_teams"])
-            if not champ_fix and remaining_fixtures:
-                champ_fix = _roundrobin_fixtures(sorted(split_info["champ_teams"]))
-            mid_fix = conference_fixtures(remaining_fixtures, split_info.get("mid_teams") or set())
-            if not mid_fix and split_info.get("mid_teams") and remaining_fixtures:
-                mid_fix = _roundrobin_fixtures(sorted(split_info["mid_teams"]))
-            relg_fix = conference_fixtures(remaining_fixtures, split_info["relg_teams"])
-            if not relg_fix and split_info.get("relg_teams") and remaining_fixtures:
-                relg_fix = _roundrobin_fixtures(sorted(split_info["relg_teams"]))
+            # split_group_remaining_fixtures tops up each group to a real
+            # double round-robin when the provider hasn't published that
+            # group's post-split fixtures yet, and is a no-op once a
+            # group's real meetings already satisfy that -- including a
+            # fully-decided group with nothing left to play (Finnish
+            # Veikkausliiga, confirmed live 2026-11-10) -- see its own
+            # docstring in _split_season.py for why counting real meetings
+            # handles both cases without a separate guard (the previous
+            # guard-based fallback here missed a league entering its
+            # Championship Round with literally nothing else left in the
+            # whole season, confirmed live 2026-12-07, Moldovan National
+            # Division).
+            champ_fix = split_group_remaining_fixtures(
+                split_info["champ_teams"], played_fixtures, remaining_fixtures, split_round,
+            )
+            mid_fix = (
+                split_group_remaining_fixtures(
+                    split_info["mid_teams"], played_fixtures, remaining_fixtures, split_round,
+                ) if split_info.get("mid_teams") else []
+            )
+            relg_fix = (
+                split_group_remaining_fixtures(
+                    split_info["relg_teams"], played_fixtures, remaining_fixtures, split_round,
+                ) if split_info.get("relg_teams") else []
+            )
             sim_key = (league_id, season, n_sim, home_advantage, len(champ_fix), len(mid_fix), len(relg_fix), _ratings_fingerprint)
             if st.session_state.get("sim_key") != sim_key:
                 with st.spinner(f"Running {n_sim:,} simulations…"):

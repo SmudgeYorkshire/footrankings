@@ -167,6 +167,106 @@ def conference_fixtures(fixtures: list[dict], teams: set[str]) -> list[dict]:
     ]
 
 
+def top_up_remaining_fixtures(roster: list[dict], played: list[dict], remaining: list[dict],
+                               meetings_per_pair: int) -> list[dict]:
+    """Synthesize any fixtures the given roster's `meetings_per_pair` says
+    should exist but aren't in `played`/`remaining` yet, and append them to
+    `remaining`.
+
+    Moved here (2026-12-07) from football_rankings.py/football_rankings_tier2.py's
+    identical private copies so split_group_remaining_fixtures below can
+    reuse it -- originally added for a flat (non-split) league's whole
+    season (a provider publishing only a single leg of a quadruple
+    round-robin, confirmed live for the Kosovan Superleague 2026-10-12 and
+    Montenegrin First League); the mechanism itself is generic over any
+    roster/played/remaining, which is what makes it reusable for a split
+    league's post-split group too.
+
+    Only the SET of future matches matters for simulate_season (it has no
+    use for real fixture dates), so the synthesized fixtures don't try to
+    guess real dates or an exact round number -- just who plays whom, and
+    which side is "home", alternated per missing meeting and starting with
+    whichever side has hosted the other less often so far, to keep a
+    team's home/away balance reasonable without pretending to know the
+    real future schedule."""
+    teams = sorted({r["strTeam"] for r in roster if r.get("strTeam")})
+    if len(teams) < 2:
+        return remaining
+
+    meetings: dict[frozenset, int] = {}
+    home_counts: dict[tuple, int] = {}
+    for f in played + remaining:
+        h, a = f.get("strHomeTeam"), f.get("strAwayTeam")
+        if h not in teams or a not in teams:
+            continue
+        pair = frozenset((h, a))
+        meetings[pair] = meetings.get(pair, 0) + 1
+        home_counts[(h, a)] = home_counts.get((h, a), 0) + 1
+
+    synthetic = []
+    for i, t1 in enumerate(teams):
+        for t2 in teams[i + 1:]:
+            missing = meetings_per_pair - meetings.get(frozenset((t1, t2)), 0)
+            if missing <= 0:
+                continue
+            home, away = t1, t2
+            if home_counts.get((t1, t2), 0) > home_counts.get((t2, t1), 0):
+                home, away = t2, t1
+            for _ in range(missing):
+                synthetic.append({"strHomeTeam": home, "strAwayTeam": away})
+                home, away = away, home
+
+    return remaining + synthetic
+
+
+def split_group_remaining_fixtures(
+    group_teams: set[str], played_fixtures: list[dict], remaining_fixtures: list[dict],
+    split_round: int, meetings_per_pair: int = 2,
+) -> list[dict]:
+    """The real remaining fixtures for ONE post-split group (Championship/
+    Middle/Relegation Round), topped up to a full `meetings_per_pair`-way
+    round-robin (double, by default -- every split league in this site's
+    config plays a standard double round-robin post-split) when the
+    provider hasn't published that group's own fixtures yet.
+
+    Confirmed as a real bug 2026-12-07 (Moldovan National Division
+    entering its Championship Round: 8 teams' Faza I -- 21 rounds, triple
+    round-robin -- fully played, but the API had zero Faza II fixtures for
+    the 6 qualifying teams at all). The two previous fallbacks both missed
+    this: the naive "just use conference_fixtures" approach treats "the
+    provider hasn't published this group's fixtures yet" as "this group
+    has nothing left to play"; the roundrobin_fixtures(sorted(teams))
+    fallback that replaced it only fired when remaining_fixtures (the
+    WHOLE league's) was non-empty -- a guard added specifically to avoid
+    fabricating a fake round-robin for an already-finished split group
+    (Finnish Veikkausliiga, 2026-11-10), but one that backfires for any
+    "champ_only"-style league where NOTHING else is left in the league
+    once the regular season's last round completes, even though the
+    Championship Round genuinely hasn't been played (or published) at all.
+
+    This version sidesteps both failure modes by reusing the already-
+    proven top_up_remaining_fixtures mechanism, scoped to this group's OWN
+    post-split meetings only (excluding the regular-season meetings these
+    same teams already played against each other before the split, via
+    the same `intRound > split_round` filter recompute_conference_
+    standings' own caller already uses for "post-split played fixtures" --
+    see football_rankings.py's `_post_split_played`): since it counts real
+    meetings instead of an all-or-nothing round-robin guess, it naturally
+    tops up a PARTIALLY-published post-split schedule too, and naturally
+    returns `remaining` unchanged (no fabrication at all) once the group's
+    real meetings already satisfy meetings_per_pair -- including the
+    Finnish case this is meant to keep handling correctly, without relying
+    on a global, easily-defeated "whole league's remaining_fixtures" guard
+    to tell the two situations apart."""
+    post_split_played = [
+        f for f in played_fixtures if int(f.get("intRound") or 0) > split_round
+    ]
+    group_played = conference_fixtures(post_split_played, group_teams)
+    group_remaining = conference_fixtures(remaining_fixtures, group_teams)
+    roster = [{"strTeam": t} for t in group_teams]
+    return top_up_remaining_fixtures(roster, group_played, group_remaining, meetings_per_pair)
+
+
 _DEFAULT_TIEBREAKERS = ["gd", "gf"]
 
 # Tokens this function knows how to resolve purely from tracked match data.

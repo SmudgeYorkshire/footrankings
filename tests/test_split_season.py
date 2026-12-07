@@ -10,6 +10,8 @@ from _split_season import (
     rank_tied_group,
     compute_full_standings,
     ensure_full_roster,
+    top_up_remaining_fixtures,
+    split_group_remaining_fixtures,
 )
 
 
@@ -157,3 +159,103 @@ def test_ensure_full_roster_excludes_cross_tier_playoff_opponent():
     names = {r["strTeam"] for r in padded}
     assert "PK-35" not in names
     assert names == set("ABCDEFGHIJKL")
+
+
+def _meeting_counts(fixtures):
+    counts = {}
+    for f in fixtures:
+        pair = frozenset((f["strHomeTeam"], f["strAwayTeam"]))
+        counts[pair] = counts.get(pair, 0) + 1
+    return counts
+
+
+def test_top_up_remaining_fixtures_synthesizes_missing_meetings():
+    # Kosovan Superleague/Montenegrin First League case: a quadruple
+    # round-robin where the provider only published a single leg.
+    roster = [{"strTeam": t} for t in ("A", "B", "C")]
+    played = [{"strHomeTeam": "A", "strAwayTeam": "B", "intHomeScore": 1, "intAwayScore": 0}]
+    remaining = [{"strHomeTeam": "B", "strAwayTeam": "C"}]
+    topped_up = top_up_remaining_fixtures(roster, played, remaining, meetings_per_pair=4)
+    counts = _meeting_counts(played + topped_up)
+    assert counts[frozenset({"A", "B"})] == 4
+    assert counts[frozenset({"B", "C"})] == 4
+    assert counts[frozenset({"A", "C"})] == 4
+
+
+def test_top_up_remaining_fixtures_noop_when_already_satisfied():
+    roster = [{"strTeam": t} for t in ("A", "B")]
+    played = [
+        {"strHomeTeam": "A", "strAwayTeam": "B", "intHomeScore": 1, "intAwayScore": 0},
+        {"strHomeTeam": "B", "strAwayTeam": "A", "intHomeScore": 2, "intAwayScore": 1},
+    ]
+    remaining = []
+    topped_up = top_up_remaining_fixtures(roster, played, remaining, meetings_per_pair=2)
+    assert topped_up == []
+
+
+def test_split_group_remaining_fixtures_ignores_pre_split_meetings():
+    # Moldovan National Division case, confirmed live 2026-12-07: 6 teams
+    # already met 3 times each in Faza I (a triple round-robin, rounds
+    # 1-21) before qualifying for Faza II's own, separate double
+    # round-robin (10 more rounds) -- the provider has zero Faza II
+    # fixtures published yet. Faza I's own meetings must NOT count toward
+    # Faza II's quota, or nothing would get synthesized at all.
+    group_teams = {"A", "B", "C"}
+    split_round = 21
+    played_fixtures = []
+    for rnd in (1, 8, 15):  # 3 meetings per pair, all pre-split (<= 21)
+        for h, a in (("A", "B"), ("B", "C"), ("C", "A")):
+            played_fixtures.append({
+                "strHomeTeam": h, "strAwayTeam": a,
+                "intHomeScore": 1, "intAwayScore": 0, "intRound": rnd,
+            })
+    remaining_fixtures = []  # provider has nothing beyond Faza I yet
+
+    result = split_group_remaining_fixtures(
+        group_teams, played_fixtures, remaining_fixtures, split_round, meetings_per_pair=2,
+    )
+    counts = _meeting_counts(result)
+    assert counts[frozenset({"A", "B"})] == 2
+    assert counts[frozenset({"B", "C"})] == 2
+    assert counts[frozenset({"A", "C"})] == 2
+
+
+def test_split_group_remaining_fixtures_noop_once_post_split_phase_is_complete():
+    # Finnish Veikkausliiga case, confirmed live 2026-11-10: a split group
+    # that has ALREADY played its full post-split double round-robin must
+    # not get a fake extra round-robin fabricated on top.
+    group_teams = {"A", "B"}
+    split_round = 10
+    played_fixtures = [
+        {"strHomeTeam": "A", "strAwayTeam": "B", "intHomeScore": 1, "intAwayScore": 0, "intRound": 5},
+        {"strHomeTeam": "A", "strAwayTeam": "B", "intHomeScore": 2, "intAwayScore": 2, "intRound": 11},
+        {"strHomeTeam": "B", "strAwayTeam": "A", "intHomeScore": 1, "intAwayScore": 1, "intRound": 12},
+    ]
+    remaining_fixtures = []
+
+    result = split_group_remaining_fixtures(
+        group_teams, played_fixtures, remaining_fixtures, split_round, meetings_per_pair=2,
+    )
+    assert result == []
+
+
+def test_split_group_remaining_fixtures_tops_up_a_partially_published_phase():
+    # The provider has published ONE of the post-split group's two
+    # meetings so far (and it's still scheduled, not played) -- only the
+    # missing second meeting should be synthesized, not a fresh pair.
+    group_teams = {"A", "B"}
+    split_round = 10
+    played_fixtures = [
+        {"strHomeTeam": "A", "strAwayTeam": "B", "intHomeScore": 2, "intAwayScore": 0, "intRound": 3},
+    ]
+    remaining_fixtures = [
+        {"strHomeTeam": "A", "strAwayTeam": "B", "intRound": 12},
+    ]
+
+    result = split_group_remaining_fixtures(
+        group_teams, played_fixtures, remaining_fixtures, split_round, meetings_per_pair=2,
+    )
+    # The real published fixture stays untouched, plus exactly one
+    # synthesized fixture to reach the quota of 2.
+    assert len(result) == 2
+    assert result[0] == {"strHomeTeam": "A", "strAwayTeam": "B", "intRound": 12}

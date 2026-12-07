@@ -359,6 +359,16 @@ LEAGUES = {
                                      "season_end": "23 May 2027",
                                      "tiebreakers": ["gd", "gf", "h2h_pts", "h2h_gd", "h2h_away_gf", "h2h_gf", "draw", "playoffs"],
                                      "home_advantage": 1.22,
+                                     # Confirmed 2026-12-07 (macedonianfootball.com's official
+                                     # schedule announcement, citing the FFM Competition Committee):
+                                     # 10 teams play a quadruple round-robin, 36 rounds total (first
+                                     # half season = rounds 1-18, ending 13 Dec 2026; second half
+                                     # starts 13 Feb 2027, final Round 36 on 23 May 2027). Without
+                                     # this, API-Football's own published schedule (confirmed only
+                                     # through round 18 as of this date) gets treated as the whole
+                                     # season -- same bug as the Kosovan Superleague/Montenegrin
+                                     # First League cases this same config field already fixes.
+                                     "meetings_per_pair": 4,
                                      "zone_notes": {"relegation - po": "League contracted from 12 to 10 teams for 2026-27 — exact relegation mechanics for this transitional season are still being confirmed."},
                                      # Confirmed 2026-10-20: suspended from this season's Cup for
                                      # disciplinary/administrative reasons, not eliminated on the pitch --
@@ -478,6 +488,14 @@ LEAGUES = {
     "San-Marino Campionato":        {"id": 404, "provider": "api_football", "tsdb_id": 4667, "af_season": 2026, "cup_id": 729, "country": "San Marino",  "flag": "🇸🇲", "season_type": "winter",
                                      "tiebreakers": ["h2h_pts", "h2h_gd", "h2h_gf", "gd", "gf"],
                                      "home_advantage": 0.97,
+                                     # Confirmed 2026-12-07: 16 teams (15 amateur clubs + San Marino
+                                     # Academy U22) play a double round-robin -- 30 matches per club
+                                     # (2025/26 Wikipedia data; the 2026/27 draw announcement states
+                                     # the format is unchanged). API-Football currently (as of this
+                                     # date) has only published rounds 1-14 of a single round-robin
+                                     # leg (112 of the eventual 240 matches) -- without this, the
+                                     # whole second half of the season is missing from predictions.
+                                     "meetings_per_pair": 2,
                                      # Virtus (predicted 2026/27 Coppa Titano winner) are projected
                                      # to finish 1st, which already gives UCL - QR1 -- better than
                                      # the cup winner's own UECL - QR1, so no override is needed (one
