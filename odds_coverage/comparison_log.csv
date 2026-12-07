@@ -11493,3 +11493,115 @@ date,source,league,tracked,n_fixtures,avg_bookmakers
 2026-12-06,api_football,League Two,False,13,5.7
 2026-12-06,api_football,A-League Women,False,1,6.0
 2026-12-06,api_football,DBU Pokalen,False,1,5.0
+2026-12-07,api_football,Croatian First Football League,True,5,6.4
+2026-12-07,api_football,Danish Superliga,True,1,10.0
+2026-12-07,api_football,Italian Serie A,True,10,9.0
+2026-12-07,api_football,Bulgarian First League,True,1,10.0
+2026-12-07,api_football,Macedonian First League,True,2,9.0
+2026-12-07,api_football,Netherlands - Eerste Divisie,True,13,5.3
+2026-12-07,api_football,France - Ligue 2,True,9,7.7
+2026-12-07,api_football,Polish Ekstraklasa,True,10,6.4
+2026-12-07,api_football,Serbian Super Liga,True,2,10.0
+2026-12-07,api_football,Serbia - Prva Liga,True,4,2.8
+2026-12-07,api_football,Israel - Liga Leumit,True,4,9.0
+2026-12-07,api_football,Israeli Premier League,True,5,7.8
+2026-12-07,api_football,Scottish Premiership,True,5,8.4
+2026-12-07,api_football,Poland - I Liga,True,7,7.4
+2026-12-07,api_football,Romanian Liga I,True,8,6.1
+2026-12-07,api_football,Ukrainian Premier League,True,10,2.4
+2026-12-07,api_football,Campionato Primavera - 1,False,1,1.0
+2026-12-07,api_football,Spain - Segunda División,True,15,4.6
+2026-12-07,api_football,Spanish La Liga,True,11,9.1
+2026-12-07,api_football,Primera División RFEF - Group 1,False,2,9.0
+2026-12-07,api_football,Primera División RFEF - Group 2,False,2,9.0
+2026-12-07,api_football,Bulgaria - Second League,True,1,9.0
+2026-12-07,api_football,Portuguese Primeira Liga,True,9,5.8
+2026-12-07,api_football,Portugal - Segunda Liga,True,5,7.8
+2026-12-07,api_football,Turkish Super Lig,True,9,7.1
+2026-12-07,api_football,Turkey - 1. Lig,True,8,7.5
+2026-12-07,api_football,National League - South,False,10,8.1
+2026-12-07,api_football,Albanian Superliga,True,3,7.3
+2026-12-07,api_football,Greek Super League 1,True,7,6.7
+2026-12-07,api_football,Non League Premier - Southern Central,False,3,6.0
+2026-12-07,api_football,Thai League 1,False,1,9.0
+2026-12-07,api_football,Liga Revelação U23,False,8,7.0
+2026-12-07,api_football,Azerbaijani Premier League,True,2,9.5
+2026-12-07,api_football,Pro League,False,15,6.1
+2026-12-07,api_football,Cypriot First Division,True,4,9.5
+2026-12-07,api_football,Division 1,False,4,6.5
+2026-12-07,api_football,Serie C - Girone C,False,1,10.0
+2026-12-07,api_football,Premier League Cup,False,5,7.6
+2026-12-07,api_football,Albania - 1st Division,True,1,8.0
+2026-12-07,api_football,AFC Champions League Elite,False,8,9.0
+2026-12-07,api_football,V.League 1,False,1,10.0
+2026-12-07,api_football,Greece - Super League 2,True,2,8.0
+2026-12-07,api_football,Liga 2,False,2,9.5
+2026-12-07,api_football,Division di Honor,False,2,5.5
+2026-12-07,api_football,CONCACAF Central American Cup,False,1,9.0
+2026-12-07,api_football,FA Cup,False,1,10.0
+2026-12-07,api_football,League Cup,False,2,9.0
+2026-12-07,api_football,Primera División,False,7,7.3
+2026-12-07,api_football,Primera Nacional,False,1,10.0
+2026-12-07,api_football,Liga Profesional Argentina,False,1,10.0
+2026-12-07,api_football,Liga MX,False,1,8.0
+2026-12-07,api_football,Kosovan Superleague,True,2,8.5
+2026-12-07,api_football,Primera Division,False,1,9.0
+2026-12-07,api_football,Ligue 2,False,5,8.6
+2026-12-07,api_football,Premier League,False,12,7.2
+2026-12-07,api_football,Northern Irish Premiership,True,5,6.2
+2026-12-07,api_football,England - Championship,True,20,8.2
+2026-12-07,api_football,National League,False,12,8.6
+2026-12-07,api_football,National League - North,False,10,9.0
+2026-12-07,api_football,Non League Premier - Isthmian,False,2,5.0
+2026-12-07,api_football,Non League Premier - Northern,False,1,5.0
+2026-12-07,api_football,Non League Premier - Southern South,False,2,5.0
+2026-12-07,api_football,Premier Soccer League,False,1,7.0
+2026-12-07,api_football,Italy - Serie B,True,16,6.0
+2026-12-07,api_football,Romania - Liga II,True,7,2.3
+2026-12-07,api_football,Armenia - First League,True,3,1.0
+2026-12-07,api_football,Liga 1,False,7,6.4
+2026-12-07,api_football,Champions League,True,18,9.0
+2026-12-07,api_football,Azadegan League,False,6,1.0
+2026-12-07,api_football,EFL Trophy,False,11,7.9
+2026-12-07,api_football,Primera B,False,1,2.0
+2026-12-07,api_football,Welsh Cymru Premier,True,1,4.0
+2026-12-07,api_football,Oberliga - Niederrhein,False,1,1.0
+2026-12-07,api_football,Indian Super League,False,3,6.0
+2026-12-07,api_football,Cup,False,1,6.0
+2026-12-07,api_football,FIFA Intercontinental Cup,False,1,9.0
+2026-12-07,api_football,Primera A,False,4,7.0
+2026-12-07,api_football,II Liga - East,False,1,1.0
+2026-12-07,api_football,League One,False,17,6.9
+2026-12-07,api_football,Ligue 3,False,9,6.0
+2026-12-07,api_football,Europa League,True,17,8.9
+2026-12-07,api_football,Conference League,True,18,9.0
+2026-12-07,api_football,Copa Chile,False,2,2.0
+2026-12-07,api_football,French Ligue 1,True,9,9.0
+2026-12-07,api_football,Switzerland - Challenge League,True,5,6.4
+2026-12-07,api_football,Scotland - Championship,True,5,7.8
+2026-12-07,api_football,Belgian Pro League,True,9,8.0
+2026-12-07,api_football,Belgium - Challenger Pro League,True,7,6.6
+2026-12-07,api_football,Austrian Bundesliga,True,6,8.0
+2026-12-07,api_football,Austria - 2. Liga,True,8,5.9
+2026-12-07,api_football,German Bundesliga,True,9,9.0
+2026-12-07,api_football,Germany - 2. Bundesliga,True,9,8.0
+2026-12-07,api_football,3. Liga,False,10,7.0
+2026-12-07,api_football,A-League,False,6,8.0
+2026-12-07,api_football,Friendlies Clubs,False,3,1.0
+2026-12-07,api_football,Slovak First Football League,True,6,6.7
+2026-12-07,api_football,Dutch Eredivisie,True,8,8.4
+2026-12-07,api_football,Swiss Super League,True,6,6.5
+2026-12-07,api_football,J1 League,False,10,6.9
+2026-12-07,api_football,English Premier League,True,9,9.0
+2026-12-07,api_football,League Two,False,17,6.7
+2026-12-07,api_football,Czech First League,True,6,7.0
+2026-12-07,api_football,Hungarian NB I,True,5,6.4
+2026-12-07,api_football,J2 League,False,10,8.0
+2026-12-07,api_football,A-League Women,False,1,6.0
+2026-12-07,api_football,Persian Gulf Pro League,False,2,1.0
+2026-12-07,api_football,DBU Pokalen,False,3,5.0
+2026-12-07,api_football,Norwegian Eliteserien,True,8,6.8
+2026-12-07,api_football,FA WSL,False,4,7.8
+2026-12-07,api_football,Serie D - Girone D,False,1,2.0
+2026-12-07,api_football,Serie D - Girone E,False,1,2.0
+2026-12-07,api_football,Serie D - Girone G,False,1,2.0
