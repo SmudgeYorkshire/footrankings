@@ -698,16 +698,76 @@ def club_five_year_current_points(key: str) -> dict[str, float]:
 
 
 @st.cache_data(ttl=60, show_spinner=False)
+def _compute_country_match_points(key: str) -> dict[str, float]:
+    """Every club's plain per-match points this season (D.3: halved rate
+    in qualifying/play-off rounds, full rate in the League Phase) —
+    EVERY round summed directly, with no qualifying-discard and no
+    guaranteed-minimum floor. Those two are genuine CLUB-only D.4 rules
+    (see _compute_live_club_points' own docstring) — country/association-
+    level coefficients have no such table at all, confirmed on the
+    official UEFA country page (uefa.com/nationalassociations/
+    uefarankings/country/about/): plain accumulated per-match points
+    throughout, no exceptions.
+
+    Added 2026-12-08 as a real regression fix: _compute_live_raw_points
+    used to be a thin aggregation over _compute_live_club_points (the
+    CLUB-level D.4 total) directly — that was fine before the D.4
+    methodology rewrite (both levels used plain per-leg summing back
+    then), but once club-level correctly started discarding a club's real
+    qualifying points entirely once it reaches a League Phase (and
+    flooring its League Phase total at a per-competition guaranteed
+    minimum), the country aggregation silently inherited both club-only
+    rules too. Confirmed live: Portugal's real total undercounted by
+    exactly the qualifying-phase points Benfica and Braga had already
+    earned before reaching their League Phases (discarded club-side,
+    which is correct there, but wrongly carried through to the country
+    total too, which should never discard them)."""
+    points: dict[str, float] = {}
+
+    def add(club, amount):
+        if club:
+            points[club] = points.get(club, 0.0) + amount
+
+    for comp_name in EUROPEAN_COMPETITIONS:
+        played, _ = _fetch_comp_fixtures(comp_name, key)
+        for f in played:
+            hs, aws = f.get("intHomeScore"), f.get("intAwayScore")
+            if hs in (None, "") or aws in (None, ""):
+                continue
+            hs, aws = int(hs), int(aws)
+            win_pts, draw_pts = _round_points(f.get("strRound", ""))
+            home, away = f.get("strHomeTeam", ""), f.get("strAwayTeam", "")
+            if hs > aws:
+                add(home, win_pts)
+            elif aws > hs:
+                add(away, win_pts)
+            else:
+                add(home, draw_pts)
+                add(away, draw_pts)
+    return points
+
+
+@st.cache_data(ttl=60, show_spinner=False)
 def _compute_live_raw_points(key: str) -> dict[str, float]:
     """Total points earned by each country's clubs this season — match
-    points plus both bonus types — NOT yet divided by clubs entered.
-    Thin aggregation over _compute_live_club_points, by country."""
+    points (country-level rule: _compute_country_match_points, NOT the
+    club-level D.4 total — see that function's own docstring) plus both
+    bonus types (D.5 bonus genuinely applies identically at both club and
+    country level, unlike D.4's qualifying-discard/guaranteed-minimum
+    floor, which are club-only) — NOT yet divided by clubs entered."""
     club_country = _load_club_country_map()
     points: dict[str, float] = {}
-    for club, amount in _compute_live_club_points(key).items():
-        country = club_country.get(club)
-        if country:
-            points[country] = points.get(country, 0.0) + amount
+
+    def add_all(per_club: dict[str, float]) -> None:
+        for club, amount in per_club.items():
+            country = club_country.get(club)
+            if country:
+                points[country] = points.get(country, 0.0) + amount
+
+    add_all(_compute_country_match_points(key))
+    add_all(_compute_round_reached_bonus(key))
+    add_all(_compute_league_phase_bonus_points(key))
+    add_all(_compute_secured_league_phase_bonus(key))
     return points
 
 
