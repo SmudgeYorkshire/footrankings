@@ -42,8 +42,8 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 41,Ukraine,True,1721.0,1706.63,4,1711.4,0.6666666666666666,https://flagcdn.com/w40/ua.png
 42,Ireland,True,1728.0,1702.47,4,1711.0,0.6666666666666666,https://flagcdn.com/w40/ie.png
 43,Nigeria,False,1699.0,1713.7,4,1708.8,0.6666666666666666,https://flagcdn.com/w40/ng.png
-44,Kosovo,True,1675.0,1700.21,4,1691.8,0.6666666666666666,https://flagcdn.com/w40/xk.png
-45,Northern Ireland,True,1698.0,1688.22,4,1691.5,0.6666666666666666,https://flagcdn.com/w40/gb-nir.png
+44,Northern Ireland,True,1699.0,1688.22,4,1691.8,0.6666666666666666,https://flagcdn.com/w40/gb-nir.png
+45,Kosovo,True,1675.0,1700.21,4,1691.8,0.6666666666666666,https://flagcdn.com/w40/xk.png
 46,DR Congo,False,1675.0,1690.36,6,1690.4,1.0,https://flagcdn.com/w40/cd.png
 47,Peru,False,1689.0,1688.98,3,1689.0,0.5,https://flagcdn.com/w40/pe.png
 48,Wales,True,1664.0,1672.44,4,1669.6,0.6666666666666666,https://flagcdn.com/w40/gb-wls.png
@@ -113,7 +113,7 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 112,Guinea-Bissau,False,1378.0,1356.77,3,1367.4,0.5,https://flagcdn.com/w40/gw.png
 113,Mozambique,False,1376.0,1353.54,3,1364.8,0.5,https://flagcdn.com/w40/mz.png
 114,Madagascar,False,1348.0,1369.23,3,1358.6,0.5,https://flagcdn.com/w40/mg.png
-115,China,False,1355.0,1359.66,4,1358.1,0.6666666666666666,https://flagcdn.com/w40/cn.png
+115,China,False,1354.0,1359.66,4,1357.8,0.6666666666666666,https://flagcdn.com/w40/cn.png
 116,Luxembourg,True,1352.0,1360.01,4,1357.3,0.6666666666666666,https://flagcdn.com/w40/lu.png
 117,Kenya,False,1347.0,1359.57,4,1355.4,0.6666666666666666,https://flagcdn.com/w40/ke.png
 118,Armenia,True,1348.0,1348.05,4,1348.0,0.6666666666666666,https://flagcdn.com/w40/am.png
