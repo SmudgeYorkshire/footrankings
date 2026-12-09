@@ -66,6 +66,10 @@ def test_predicted_club_coefficients_merges_duplicate_spellings(monkeypatch):
         cl, "_compute_live_club_points",
         lambda key: {"Bayern München": 6.0, "Bayern Munich": 6.0},
     )
+    # predicted_club_coefficients also reads these two since 2026-12-01; stub them
+    # so the test never calls API-Football (CI has no key and no cache)
+    monkeypatch.setattr(cl, "_compute_pre_league_phase_club_points", lambda key: {})
+    monkeypatch.setattr(cl, "_club_league_phase_comp", lambda key: {})
 
     cl.predicted_club_coefficients.clear()
     table, _warnings = cl.predicted_club_coefficients()
