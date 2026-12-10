@@ -18,7 +18,7 @@ from zoneinfo import ZoneInfo
 from config import EUROPEAN_COMPETITIONS, LEAGUES, CURRENT_EURO_SEASON
 from api_football_fetcher import ApiFootballClient
 from _split_season import build_h2h, rank_tied_group
-from simulator import exact_position_bounds, build_live_odds_lambda_overrides
+from simulator import exact_position_bounds, build_live_odds_lambda_overrides, cert_value, cert_cell_format
 from qualifying_bracket import CONFIRMED_LEAGUE_PHASE
 from club_coefficients import get_coeff
 from league_phase_simulator import (
@@ -535,6 +535,29 @@ if has_lp:
             # certainty about a schedule that isn't real).
             _lp_bounds = None
 
+        def _cutoff_certain(team: str, cutoff: int) -> bool | None:
+            """True if `team`'s Worst reachable League Phase position
+            (from the shared _lp_bounds -- the same exact_position_bounds
+            engine Current Standings' own Best/Worst columns and Points
+            Needed's per-club Secured/Eliminated status both already use)
+            already proves a Top-`cutoff` finish is mathematically
+            GUARANTEED; False if its Best reachable position already
+            proves Top-`cutoff` is impossible; None if genuinely still
+            undetermined. Used to turn a Top 8/16/24 cumulative-chance
+            cell into a proven "✓"/"X" instead of a simulated percentage
+            (League Stage Predictions' own summary table and Knockout
+            Predictions' "(LS)" columns) -- can never disagree with
+            either of those other two, since all three read the exact
+            same bounds dict."""
+            if not _lp_bounds:
+                return None
+            best, worst = _lp_bounds.get(team, (1, len(_field)))
+            if worst <= cutoff:
+                return True
+            if best > cutoff:
+                return False
+            return None
+
         def _render_unresolved_names_warning() -> None:
             # See real_league_phase_results' own docstring for why this
             # matters: a club in here means its ACTUAL results aren't
@@ -846,6 +869,16 @@ if tab_lp_pred is not None:
             _pos_nums = pd.Series({c: int(c) for c in _lp_pos_cols})
             _avg_pos_series = _ls_result[_lp_pos_cols].mul(_pos_nums, axis=1).sum(axis=1)
 
+            # Top 8/16/24 cells: a proven "✓"/"X" (via cert_value, same
+            # sentinel-float convention render_prob_table's own per-position
+            # cells use -- NOT a literal "X"/"✓" string swapped into a
+            # NumberColumn, which would make the whole column sort as text
+            # instead of by magnitude, see coefficients.py's own 2026-12-01
+            # fix for that exact bug) once the shared _lp_bounds already
+            # proves this cumulative cutoff one way or the other, else the
+            # plain simulated percentage. Can never disagree with Current
+            # Standings' Best/Worst or Points Needed's per-club status --
+            # same _lp_bounds, same _cutoff_certain helper.
             _ls_rows = []
             for _team, _r in _ls_result.iterrows():
                 _ls_rows.append({
@@ -853,9 +886,9 @@ if tab_lp_pred is not None:
                     "Team": _team,
                     "Pts": round(_r["expected_pts"], 2),
                     "GD": round(_r["expected_gd"], 2),
-                    "Top 8": round(_r["reached_top8"] * 100, 1),
-                    "Top 16": round(_r["reached_top16"] * 100, 1),
-                    "Top 24": round(_r["reached_top24"] * 100, 1),
+                    "Top 8": cert_value(round(_r["reached_top8"] * 100, 1), _cutoff_certain(_team, 8)),
+                    "Top 16": cert_value(round(_r["reached_top16"] * 100, 1), _cutoff_certain(_team, 16)),
+                    "Top 24": cert_value(round(_r["reached_top24"] * 100, 1), _cutoff_certain(_team, 24)),
                     "Knockout Play-offs (9th-24th)": round(_r["pct_knockout_band"] * 100, 1),
                     "Elimination (25th-36th)": round(_r["pct_elimination_band"] * 100, 1),
                     "Avg Pos": round(_avg_pos_series[_team], 2),
@@ -870,9 +903,13 @@ if tab_lp_pred is not None:
                     return "background-color: #fff3cd"
                 return "background-color: #f8d7da"
 
-            _ls_styled = _ls_df.style.apply(
-                lambda row: [_ls_zone_bg(row["Rank"])] * len(row), axis=1)
-            _pct_cols = ["Top 8", "Top 16", "Top 24", "Knockout Play-offs (9th-24th)", "Elimination (25th-36th)"]
+            _ls_cert_cols = ["Top 8", "Top 16", "Top 24"]
+            _ls_plain_pct_cols = ["Knockout Play-offs (9th-24th)", "Elimination (25th-36th)"]
+            _ls_styled = (
+                _ls_df.style
+                .apply(lambda row: [_ls_zone_bg(row["Rank"])] * len(row), axis=1)
+                .format(cert_cell_format, subset=_ls_cert_cols)
+            )
             _ls_col_cfg = {
                 "Rank": st.column_config.NumberColumn("Rank", width="small"),
                 "Badge": st.column_config.ImageColumn("", width="small"),
@@ -881,9 +918,13 @@ if tab_lp_pred is not None:
                 "GD": st.column_config.NumberColumn("GD", format="%.2f", width="small"),
                 "Avg Pos": st.column_config.NumberColumn("Avg Pos", format="%.2f", width="small"),
             }
-            for _c in _pct_cols:
+            for _c in _ls_plain_pct_cols:
                 _ls_col_cfg[_c] = st.column_config.NumberColumn(_c, format="%.1f%%", width="small")
-            st.caption("🟢 Top 8 (direct to Round of 16)  🟡 Knockout Play-offs (9th-24th)  🔴 Eliminated (25th-36th)")
+            st.caption(
+                "🟢 Top 8 (direct to Round of 16)  🟡 Knockout Play-offs (9th-24th)  🔴 Eliminated (25th-36th)  \n"
+                "Top 8/16/24: ✓ = mathematically guaranteed, X = mathematically impossible (from the same "
+                "exact engine as Current Standings' own Best/Worst columns), otherwise the simulated chance."
+            )
             st.dataframe(
                 _ls_styled, column_config=_ls_col_cfg, width="content",
                 hide_index=True, height=len(_ls_df) * 35 + 38,
@@ -922,9 +963,9 @@ if tab_ko_pred is not None:
                 _ko_rows.append({
                     "Badge": badge_lookup.get(_team, ""),
                     "Team": _team,
-                    "Top 8 (LS)": round(_r["reached_top8"] * 100, 1),
-                    "Top 16 (LS)": round(_r["reached_top16"] * 100, 1),
-                    "Top 24 (LS)": round(_r["reached_top24"] * 100, 1),
+                    "Top 8 (LS)": cert_value(round(_r["reached_top8"] * 100, 1), _cutoff_certain(_team, 8)),
+                    "Top 16 (LS)": cert_value(round(_r["reached_top16"] * 100, 1), _cutoff_certain(_team, 16)),
+                    "Top 24 (LS)": cert_value(round(_r["reached_top24"] * 100, 1), _cutoff_certain(_team, 24)),
                     "Knockouts": round(_r["pct_knockout_band"] * 100, 1),
                     "Reach R16": round(_r["reached_r16"] * 100, 1),
                     "Reach QF": round(_r["reached_qf"] * 100, 1),
@@ -933,23 +974,30 @@ if tab_ko_pred is not None:
                     "Win it all": round(_r["won_competition"] * 100, 1),
                 })
             _ko_df = pd.DataFrame(_ko_rows)
-            _ko_pct_cols = ["Top 8 (LS)", "Top 16 (LS)", "Top 24 (LS)", "Knockouts",
-                            "Reach R16", "Reach QF", "Reach SF", "Reach Final", "Win it all"]
+            # Top 8/16/24 (LS): same proven ✓/X convention as League Stage
+            # Predictions' own summary table (cert_value/cert_cell_format,
+            # via _cutoff_certain + the shared _lp_bounds) -- everything
+            # from "Knockouts" onward stays a plain simulated percentage,
+            # via ordinary column_config NumberColumn formatting as before.
+            _ko_cert_cols = ["Top 8 (LS)", "Top 16 (LS)", "Top 24 (LS)"]
+            _ko_plain_pct_cols = ["Knockouts", "Reach R16", "Reach QF", "Reach SF", "Reach Final", "Win it all"]
+            _ko_styled = _ko_df.style.format(cert_cell_format, subset=_ko_cert_cols)
             _ko_col_cfg = {
                 "Badge": st.column_config.ImageColumn("", width="small"),
                 "Team": st.column_config.TextColumn("Team", width="medium"),
             }
-            for _c in _ko_pct_cols:
+            for _c in _ko_plain_pct_cols:
                 _ko_col_cfg[_c] = st.column_config.NumberColumn(_c, format="%.1f%%", width="small")
             st.caption(
                 "\"(LS)\" columns are the same League Stage finish bands as the League Stage "
                 "Predictions tab -- shown here alongside the knockout-stage reach probabilities "
                 "they feed into. \"Knockouts\" = chance of actually PLAYING in the Knockout "
                 "Play-off round (finishing 9th-24th), as opposed to going straight to the Round "
-                "of 16 (top 8) or being eliminated (25th-36th)."
+                "of 16 (top 8) or being eliminated (25th-36th). \"(LS)\" columns show ✓/X once "
+                "mathematically proven (same exact engine as Current Standings' own Best/Worst)."
             )
             st.dataframe(
-                _ko_df, column_config=_ko_col_cfg, width="content",
+                _ko_styled, column_config=_ko_col_cfg, width="content",
                 hide_index=True, height=len(_ko_df) * 35 + 38,
             )
 
