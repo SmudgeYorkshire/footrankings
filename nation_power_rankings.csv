@@ -26,7 +26,7 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 25,Greece,True,1797.0,1787.91,4,1790.9,0.6666666666666666,https://flagcdn.com/w40/gr.png
 26,Russia,False,1796.0,1787.6,4,1790.4,0.6666666666666666,https://flagcdn.com/w40/ru.png
 27,Sweden,True,1783.0,1783.97,4,1783.6,0.6666666666666666,https://flagcdn.com/w40/se.png
-28,Australia,False,1773.0,1793.78,2,1779.9,0.3333333333333333,https://flagcdn.com/w40/au.png
+28,Australia,False,1772.0,1793.78,2,1779.3,0.3333333333333333,https://flagcdn.com/w40/au.png
 29,Canada,False,1762.0,1753.71,4,1756.5,0.6666666666666666,https://flagcdn.com/w40/ca.png
 30,Turkey,True,1750.0,1753.3,4,1752.2,0.6666666666666666,https://flagcdn.com/w40/tr.png
 31,Hungary,True,1746.0,1754.17,4,1751.4,0.6666666666666666,https://flagcdn.com/w40/hu.png
@@ -42,20 +42,20 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 41,Ukraine,True,1721.0,1706.63,4,1711.4,0.6666666666666666,https://flagcdn.com/w40/ua.png
 42,Ireland,True,1728.0,1702.47,4,1711.0,0.6666666666666666,https://flagcdn.com/w40/ie.png
 43,Nigeria,False,1699.0,1713.7,4,1708.8,0.6666666666666666,https://flagcdn.com/w40/ng.png
-44,Northern Ireland,True,1699.0,1688.22,4,1691.8,0.6666666666666666,https://flagcdn.com/w40/gb-nir.png
+44,Peru,False,1701.0,1689.47,4,1693.3,0.6666666666666666,https://flagcdn.com/w40/pe.png
 45,Kosovo,True,1675.0,1700.21,4,1691.8,0.6666666666666666,https://flagcdn.com/w40/xk.png
-46,DR Congo,False,1675.0,1690.36,6,1690.4,1.0,https://flagcdn.com/w40/cd.png
-47,Peru,False,1689.0,1688.98,3,1689.0,0.5,https://flagcdn.com/w40/pe.png
+46,Northern Ireland,True,1698.0,1688.22,4,1691.5,0.6666666666666666,https://flagcdn.com/w40/gb-nir.png
+47,DR Congo,False,1675.0,1690.36,6,1690.4,1.0,https://flagcdn.com/w40/cd.png
 48,Wales,True,1664.0,1672.44,4,1669.6,0.6666666666666666,https://flagcdn.com/w40/gb-wls.png
 49,Bosnia and Herzegovina,True,1672.0,1660.73,4,1664.5,0.6666666666666666,https://flagcdn.com/w40/ba.png
 50,Poland,True,1664.0,1664.75,4,1664.5,0.6666666666666666,https://flagcdn.com/w40/pl.png
 51,Slovakia,True,1652.0,1662.1,4,1658.7,0.6666666666666666,https://flagcdn.com/w40/sk.png
 52,Serbia,True,1653.0,1661.11,4,1658.4,0.6666666666666666,https://flagcdn.com/w40/rs.png
-53,Panama,False,1661.0,1650.3,3,1655.6,0.5,https://flagcdn.com/w40/pa.png
-54,Czechia,True,1647.0,1653.66,6,1653.7,1.0,https://flagcdn.com/w40/cz.png
+53,Czechia,True,1647.0,1653.66,6,1653.7,1.0,https://flagcdn.com/w40/cz.png
+54,Panama,False,1649.0,1649.81,4,1649.5,0.6666666666666666,https://flagcdn.com/w40/pa.png
 55,Saudi Arabia,False,1642.0,1649.85,4,1647.2,0.6666666666666666,https://flagcdn.com/w40/sa.png
 56,Mali,False,1652.0,1633.99,3,1643.0,0.5,https://flagcdn.com/w40/ml.png
-57,Uzbekistan,False,1646.0,1636.2,4,1639.5,0.6666666666666666,https://flagcdn.com/w40/uz.png
+57,Uzbekistan,False,1645.0,1636.2,4,1639.1,0.6666666666666666,https://flagcdn.com/w40/uz.png
 58,Albania,True,1650.0,1627.85,4,1635.2,0.6666666666666666,https://flagcdn.com/w40/al.png
 59,Iceland,True,1639.0,1632.16,4,1634.4,0.6666666666666666,https://flagcdn.com/w40/is.png
 60,Jordan,False,1644.0,1622.16,3,1633.1,0.5,https://flagcdn.com/w40/jo.png
@@ -63,7 +63,7 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 62,Cameroon,False,1636.0,1627.25,4,1630.2,0.6666666666666666,https://flagcdn.com/w40/cm.png
 63,Bolivia,False,1601.0,1604.95,3,1603.0,0.5,https://flagcdn.com/w40/bo.png
 64,Georgia,True,1584.0,1599.98,4,1594.7,0.6666666666666666,https://flagcdn.com/w40/ge.png
-65,South Africa,False,1592.0,1580.61,4,1584.4,0.6666666666666666,https://flagcdn.com/w40/za.png
+65,South Africa,False,1593.0,1580.61,4,1584.7,0.6666666666666666,https://flagcdn.com/w40/za.png
 66,Costa Rica,False,1583.0,1582.76,4,1582.8,0.6666666666666666,https://flagcdn.com/w40/cr.png
 67,United Arab Emirates,False,1577.0,1570.56,4,1572.7,0.6666666666666666,https://flagcdn.com/w40/ae.png
 68,Romania,True,1566.0,1575.55,4,1572.4,0.6666666666666666,https://flagcdn.com/w40/ro.png
@@ -79,7 +79,7 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 78,North Macedonia,True,1502.0,1525.8,4,1517.9,0.6666666666666666,https://flagcdn.com/w40/mk.png
 79,Finland,True,1515.0,1515.1,4,1515.1,0.6666666666666666,https://flagcdn.com/w40/fi.png
 80,Ghana,False,1515.0,1514.01,3,1514.5,0.5,https://flagcdn.com/w40/gh.png
-81,Guatemala,False,1501.0,1509.28,4,1506.5,0.6666666666666666,https://flagcdn.com/w40/gt.png
+81,Guatemala,False,1502.0,1509.28,4,1506.9,0.6666666666666666,https://flagcdn.com/w40/gt.png
 82,Montenegro,True,1526.0,1494.12,4,1504.7,0.6666666666666666,https://flagcdn.com/w40/me.png
 83,Palestine,False,1493.0,1500.21,2,1495.4,0.3333333333333333,https://flagcdn.com/w40/ps.png
 84,Curaçao,False,1484.0,1495.29,5,1493.4,0.8333333333333334,https://flagcdn.com/w40/cw.png
@@ -97,7 +97,7 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 96,Estonia,True,1444.0,1428.83,4,1433.9,0.6666666666666666,https://flagcdn.com/w40/ee.png
 97,Kurdistan,False,1423.0,,0,1423.0,0.0,
 98,Faroe Islands,True,1423.0,1412.55,4,1416.0,0.6666666666666666,https://flagcdn.com/w40/fo.png
-99,Gabon,False,1397.0,1429.54,3,1413.3,0.5,https://flagcdn.com/w40/ga.png
+99,Gabon,False,1396.0,1429.54,3,1412.8,0.5,https://flagcdn.com/w40/ga.png
 100,Bulgaria,True,1401.0,1415.0,4,1410.3,0.6666666666666666,https://flagcdn.com/w40/bg.png
 101,Vietnam,False,1378.0,1400.13,6,1400.1,1.0,https://flagcdn.com/w40/vn.png
 102,Zimbabwe,False,1408.0,1382.46,3,1395.2,0.5,https://flagcdn.com/w40/zw.png
@@ -162,7 +162,7 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 161,New Caledonia,False,1186.0,,0,1186.0,0.0,https://flagcdn.com/w40/nc.png
 162,Puerto Rico,False,1157.0,1168.88,4,1164.9,0.6666666666666666,https://flagcdn.com/w40/pr.png
 163,Vanuatu,False,1153.0,,0,1153.0,0.0,https://flagcdn.com/w40/vu.png
-164,Tahiti,False,1152.0,,0,1152.0,0.0,https://flagcdn.com/w40/pf.png
+164,Tahiti,False,1151.0,,0,1151.0,0.0,https://flagcdn.com/w40/pf.png
 165,Eswatini,False,1148.0,1153.94,1,1149.0,0.16666666666666666,https://flagcdn.com/w40/sz.png
 166,Singapore,False,1146.0,1147.1,3,1146.6,0.5,https://flagcdn.com/w40/sg.png
 167,India,False,1156.0,1145.51,7,1145.5,1.0,https://flagcdn.com/w40/in.png
@@ -218,7 +218,7 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 217,Saint Barthelemy,False,725.0,,0,725.0,0.0,https://flagcdn.com/w40/bl.png
 218,East Timor,False,714.0,,0,714.0,0.0,https://flagcdn.com/w40/tl.png
 219,Guam,False,705.0,,0,705.0,0.0,https://flagcdn.com/w40/gu.png
-220,Wallis and Futuna,False,699.0,,0,699.0,0.0,https://flagcdn.com/w40/wf.png
+220,Wallis and Futuna,False,700.0,,0,700.0,0.0,https://flagcdn.com/w40/wf.png
 221,US Virgin Islands,False,694.0,694.63,2,694.2,0.3333333333333333,https://flagcdn.com/w40/vi.png
 222,Vatican,False,692.0,,0,692.0,0.0,https://flagcdn.com/w40/va.png
 223,Saba,False,691.0,,0,691.0,0.0,https://flagcdn.com/w40/bq.png
@@ -227,13 +227,13 @@ rank,team,tracked_nl,elo_rating,odds_rating,odds_n_updates,combined_rating,combi
 226,British Virgin Islands,False,661.0,660.58,2,660.9,0.3333333333333333,https://flagcdn.com/w40/vg.png
 227,Cook Islands,False,646.0,,0,646.0,0.0,https://flagcdn.com/w40/ck.png
 228,Bahamas,False,631.0,629.89,2,630.6,0.3333333333333333,https://flagcdn.com/w40/bs.png
-229,Bhutan,False,629.0,629.89,2,629.3,0.3333333333333333,https://flagcdn.com/w40/bt.png
+229,Bhutan,False,630.0,629.89,2,630.0,0.3333333333333333,https://flagcdn.com/w40/bt.png
 230,Tibet,False,628.0,,0,628.0,0.0,
 231,Anguilla,False,612.0,611.94,2,612.0,0.3333333333333333,https://flagcdn.com/w40/ai.png
 232,Macao,False,588.0,,0,588.0,0.0,https://flagcdn.com/w40/mo.png
 233,Christmas Island,False,578.0,,0,578.0,0.0,https://flagcdn.com/w40/cx.png
 234,Falkland Islands,False,571.0,,0,571.0,0.0,https://flagcdn.com/w40/fk.png
-235,FS Micronesia,False,563.0,,0,563.0,0.0,https://flagcdn.com/w40/fm.png
+235,FS Micronesia,False,564.0,,0,564.0,0.0,https://flagcdn.com/w40/fm.png
 236,Marshall Islands,False,559.0,,0,559.0,0.0,https://flagcdn.com/w40/mh.png
 237,Brunei,False,552.0,,0,552.0,0.0,https://flagcdn.com/w40/bn.png
 238,Kiribati,False,544.0,,0,544.0,0.0,https://flagcdn.com/w40/ki.png
