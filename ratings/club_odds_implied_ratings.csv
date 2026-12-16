@@ -116,6 +116,7 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4335,Levante,,83.59,84.4,11,2026-12-13
 4335,Osasuna,,83.58,83.9,10,2026-12-13
 4422,Lech Poznań,Lech Poznan,83.55,85.1,16,2026-12-13
+4630,Omonia Nicosia,AC Omonia,83.44,84.9,15,2026-12-15
 4331,Elversberg,SV Elversberg,83.43,83.7,9,2026-12-12
 4336,PAOK,,83.39,83.5,9,2026-12-13
 20043,Castellón,,83.35,82.9,12,2026-12-13
@@ -124,7 +125,6 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4332,Torino,,83.25,83.7,10,2026-12-13
 4332,Genoa,,83.19,83.4,10,2026-12-14
 4335,Elche,,83.12,84.4,10,2026-12-13
-4630,Omonia Nicosia,AC Omonia,83.11,84.9,14,2026-12-10
 20011,Birmingham,,83.06,82.4,13,2026-12-12
 4335,Racing de Santander,Racing Santander,83.03,82.8,10,2026-12-13
 20011,Norwich,,83.03,82.4,13,2026-12-13
@@ -554,7 +554,7 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4652,Vardar Skopje,Vardar,72.84,73.8,9,2026-12-12
 20005,Lokeren-Temse,,72.82,70.8,7,2026-12-13
 20031,Mladost Lješkopolje,,72.8,75.0,3,2026-11-27
-20036,Chaves,,72.79,72.8,8,2026-12-14
+20036,Chaves,,72.8,72.8,9,2026-12-15
 20023,Vicenza Virtus,,72.76,74.1,16,2026-12-12
 4629,Rudeš,Rudes,72.75,74.3,11,2026-12-12
 20045,FC WIL 1900,,72.73,75.0,8,2026-12-13
@@ -614,7 +614,6 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4622,Dinamo Brest,Dynamo Brest,72.01,72.2,13,2026-11-29
 4672,Komárno,MFK Komarno,72.0,70.5,9,2026-12-12
 4691,Oțelul Galați,Oţelul,71.98,72.1,14,2026-12-14
-4630,Omonia Aradippou,,71.95,71.2,9,2026-12-07
 4635,KÍ,KI Klaksvik,71.95,72.7,4,2026-10-31
 20036,Portimonense,,71.95,71.7,8,2026-12-13
 20023,Arezzo,,71.93,73.4,15,2026-12-13
@@ -625,6 +624,7 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4347,Örgryte,Orgryte IS,71.83,72.0,8,2026-11-29
 4617,AF Elbasani,Elbasani,71.81,73.0,10,2026-12-12
 4636,Ilves,Ilves Tampere,71.81,72.3,2,2026-10-17
+4630,Omonia Aradippou,,71.76,71.2,10,2026-12-15
 4617,Dinamo City,Dinamo Tirana,71.76,73.8,11,2026-12-12
 4691,Petrolul 52,Petrolul Ploiesti,71.73,72.5,14,2026-12-14
 4622,Neman Grodno,Neman,71.73,71.8,13,2026-11-29
@@ -687,7 +687,7 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4964,Lincoln Red Imps,Lincoln Red Imps FC,70.6,71.3,9,2026-12-13
 4644,Hapoel Ramat Gan,,70.59,70.8,15,2026-12-12
 4651,Sūduva,Suduva Marijampole,70.52,70.3,4,2026-11-08
-20036,FC Porto B,,70.52,75.0,7,2026-12-14
+20036,FC Porto B,,70.51,75.0,8,2026-12-15
 20035,Chrobry Głogów,,70.46,69.8,9,2026-12-14
 4652,Sileks,FK Sileks,70.46,69.6,10,2026-12-13
 4672,Skalica,MFK Skalica,70.46,69.5,9,2026-12-12
@@ -887,7 +887,6 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4354,Obolon Kyiv,Obolon'-Brovar,67.7,67.6,15,2026-12-14
 20037,Metalul Buzău,,67.69,66.1,9,2026-12-12
 4692,Radomlje,NK Radomlje,67.68,67.2,9,2026-12-06
-20037,Concordia,,67.68,64.9,8,2026-12-04
 20038,Veles,,67.67,67.4,9,2026-11-29
 20033,Rathfriland,,67.65,75.0,3,2026-12-11
 20022,Maccabi Bnei Raina,,67.65,66.9,8,2026-12-14
@@ -908,6 +907,7 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4354,Veres Rivne,,67.4,67.7,16,2026-12-13
 4649,Kyzyl-Zhar,Kyzylzhar Petropavl,67.4,67.3,4,2026-10-31
 4624,Radnik Bijeljina,FK Radnik Bijeljina,67.4,67.0,12,2026-12-13
+20037,Concordia,,67.37,64.9,9,2026-12-15
 4671,Mačva Šabac,Macva,67.37,68.4,13,2026-12-06
 20046,Sivasspor,,67.37,67.5,12,2026-12-13
 4642,KA,KA Akureyri,67.36,66.8,4,2026-10-24
@@ -977,12 +977,12 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 20038,FK Neftekhimik,Neftekhimik,66.11,65.8,14,2026-12-06
 4635,Víkingur,Vikingur Gota,66.09,66.9,4,2026-10-31
 20007,Karlovac 1919,,66.09,64.4,8,2026-12-05
-20039,Dunfermline,,66.07,65.4,11,2026-12-12
 20007,Hrvace,,66.04,64.1,8,2026-12-04
 20046,İstanbulspor,,66.03,67.1,13,2026-12-13
 4649,Kaisar Kyzylorda,Kaisar,66.03,65.2,4,2026-10-31
 20032,FC Eindhoven,Eindhoven,66.03,64.1,12,2026-12-14
 20032,Dordrecht,,66.01,64.6,11,2026-12-11
+20039,Dunfermline,,65.99,65.4,12,2026-12-15
 20019,Kozarmisleny FC,Kozármisleny,65.97,65.8,7,2026-11-28
 4636,Jaro,FF Jaro,65.95,66.0,2,2026-10-17
 4671,Zemun,,65.94,66.7,14,2026-12-06
@@ -1026,6 +1026,7 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4638,Samgurali,Samgurali Tskhaltubo,64.97,65.0,8,2026-12-05
 4642,ÍBV,IBV Vestmannaeyjar,64.97,64.8,4,2026-10-24
 20022,Hapoel Kfar Saba,,64.95,64.4,8,2026-12-11
+20037,CSA Steaua Bucureşti,,64.94,63.5,8,2026-12-15
 4656,Dečić,FK Decic,64.9,64.1,11,2026-12-10
 4649,Altay,Altai Öskemen,64.89,65.2,1,2026-10-18
 20006,Spartak Pleven,,64.88,75.0,8,2026-12-06
@@ -1038,7 +1039,6 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 20008,APEA,,64.75,61.1,9,2026-12-12
 20040,Loznica,,64.7,64.1,10,2026-12-14
 20022,Hapoel Afula,,64.69,64.2,8,2026-12-11
-20037,CSA Steaua Bucureşti,,64.67,63.5,7,2026-12-05
 4619,Shirak,Shirak Gyumri,64.66,63.3,9,2026-12-12
 20042,Beltinci,,64.63,63.4,7,2026-11-22
 4634,Flora,Flora Tallinn,64.62,64.1,7,2026-11-07
@@ -1111,10 +1111,10 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 20041,Pohronie,,62.28,62.0,5,2026-11-14
 4619,Syunik,,62.21,62.7,9,2026-12-13
 20006,CSKA Sofia II,,62.18,61.1,8,2026-12-07
+20000,Flamurtari,,62.15,61.5,11,2026-12-15
 20008,Ayia Napa,,62.11,60.8,7,2026-12-12
 20039,Ayr Utd,,62.09,63.0,10,2026-12-12
 20040,Teleoptik,,62.07,59.2,9,2026-12-06
-20000,Flamurtari,,62.05,61.5,10,2026-12-11
 20039,Stenhousemuir,,62.02,65.3,10,2026-12-12
 4694,Jeunesse d'Esch,AS Jeunesse Esch,62.01,62.3,4,2026-12-06
 20018,Panthrakikos,,62.01,60.0,14,2026-12-13
@@ -1123,13 +1123,13 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 4652,Bashkimi Kumanovo,Bashkimi,61.93,62.8,10,2026-12-12
 20044,GIF Sundsvall,,61.88,61.8,5,2026-11-07
 4656,Bokelj,FK Bokelj,61.88,63.2,10,2026-12-09
-20000,Besa Kavajë,,61.85,61.6,11,2026-12-11
 4638,Meshakhte,Meshakhte Tkibuli,61.85,61.9,5,2026-11-25
 20041,Slovan Bratislava II,,61.81,59.9,6,2026-11-15
 4650,Grobiņa,Grobiņas,61.76,61.1,5,2026-11-08
 20041,Baník Lehota p.Vtáčnikom,,61.7,58.7,5,2026-11-14
 4472,Penybont,,61.69,62.0,9,2026-12-05
 20047,SK Poltava,,61.69,60.4,6,2026-11-29
+20000,Besa Kavajë,,61.67,61.6,12,2026-12-15
 20042,Rudar,,61.62,60.2,7,2026-11-22
 4622,Naftan,Naftan Novopolotsk,61.59,61.2,11,2026-11-28
 20042,Primorje,,61.54,60.5,8,2026-11-21
@@ -1205,8 +1205,8 @@ league_id,team,alias,opta_rating,seed_rating,n_updates,last_updated
 20033,H&W Welders,,58.87,75.0,9,2026-12-12
 20047,Kulykiv,,58.85,57.7,2,2026-12-04
 20050,Posušje,,58.84,58.7,3,2026-11-22
+20039,Morton,,58.81,58.3,11,2026-12-15
 4655,Real Sireți,Sireți,58.8,58.2,4,2026-11-22
-20039,Morton,,58.8,58.3,10,2026-12-12
 20041,Humenné,,58.73,58.3,6,2026-11-14
 4472,Barry Town United,Barry Town,58.72,60.3,8,2026-12-05
 20004,Niva,,58.71,58.5,4,2026-11-21
