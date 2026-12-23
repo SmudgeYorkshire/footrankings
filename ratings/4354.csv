@@ -1,11 +1,11 @@
 team,alias,opta_rating,opta_scrape_alias
 Shakhtar Donetsk,,84.3,Shakhtar D
-Dynamo Kyiv,Dynamo Kiev,79.9,
+Dynamo Kyiv,Dynamo Kiev,80.0,
 Polissya,Polessya,80.6,
 LNZ Cherkasy,,77.3,
 Karpaty Lviv,Karpaty,76.3,
 Zorya,Zorya Luhansk,74.6,
-Kharkiv,FC Kharkiv,75.4,
+Kharkiv,FC Kharkiv,75.5,
 Kryvbas KR,Kryvbas Kryvyi Rih,72.1,
 Kolos Kovalivka,,72.4,Kolos
 Epitsentr,Epitsentr Dunayivtsi,69.7,
@@ -13,5 +13,5 @@ Bukovyna,,71.7,
 Veres Rivne,,68.8,
 Kudrivka,,67.6,
 Chornomorets,,68.8,
-Obolon Kyiv,Obolon'-Brovar,69.7,Obolon
-Livyi Bereh,,68.7,
+Obolon Kyiv,Obolon'-Brovar,69.8,Obolon
+Livyi Bereh,,68.8,
