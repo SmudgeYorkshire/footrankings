@@ -13479,3 +13479,46 @@ date,source,league,tracked,n_fixtures,avg_bookmakers
 2026-12-25,api_football,Non League Premier - Isthmian,False,11,4.0
 2026-12-25,api_football,Israeli Premier League,True,7,8.0
 2026-12-25,api_football,Friendlies Clubs,False,1,1.0
+2026-12-26,api_football,Football League - Highland League,False,1,6.0
+2026-12-26,api_football,Scottish Premiership,True,12,8.0
+2026-12-26,api_football,Scotland - Championship,True,3,9.0
+2026-12-26,api_football,League One,False,23,6.2
+2026-12-26,api_football,English Premier League,True,20,9.1
+2026-12-26,api_football,League Two,False,23,6.2
+2026-12-26,api_football,Belgian Pro League,True,9,9.1
+2026-12-26,api_football,Northern Irish Premiership,True,10,5.8
+2026-12-26,api_football,England - Championship,True,20,5.9
+2026-12-26,api_football,Northern Ireland - Championship,True,8,7.6
+2026-12-26,api_football,Welsh Cymru Premier,True,4,10.0
+2026-12-26,api_football,Portuguese Primeira Liga,True,7,9.0
+2026-12-26,api_football,Portugal - Segunda Liga,True,8,8.5
+2026-12-26,api_football,Wales - FAW Championship,True,1,4.0
+2026-12-26,api_football,A-League,False,8,8.1
+2026-12-26,api_football,Thai League 1,False,4,7.0
+2026-12-26,api_football,Italy - Serie B,True,9,9.0
+2026-12-26,api_football,Thai League 2,False,3,1.0
+2026-12-26,api_football,Ligue 1,False,3,5.3
+2026-12-26,api_football,C-League,False,3,4.0
+2026-12-26,api_football,Premier League,False,15,6.5
+2026-12-26,api_football,Championnat National,False,1,3.0
+2026-12-26,api_football,Liga 1,False,4,7.5
+2026-12-26,api_football,AFC Champions League Elite,False,1,8.0
+2026-12-26,api_football,A-League Women,False,3,7.7
+2026-12-26,api_football,Division 2,False,3,3.0
+2026-12-26,api_football,QSL Cup,False,3,6.7
+2026-12-26,api_football,Super League,False,1,4.0
+2026-12-26,api_football,Division 1,False,3,4.0
+2026-12-26,api_football,Elite One,False,3,4.0
+2026-12-26,api_football,Super Cup,False,1,4.0
+2026-12-26,api_football,Premier League U22,False,2,5.5
+2026-12-26,api_football,Primera División,False,1,9.0
+2026-12-26,api_football,Botola Pro,False,4,7.0
+2026-12-26,api_football,Botola 2,False,2,4.0
+2026-12-26,api_football,Emperor Cup,False,2,9.0
+2026-12-26,api_football,Non League Premier - Isthmian,False,11,4.0
+2026-12-26,api_football,Non League Premier - Southern South,False,1,2.0
+2026-12-26,api_football,Israeli Premier League,True,7,8.0
+2026-12-26,api_football,Pro League,False,12,5.8
+2026-12-26,api_football,Persian Gulf Pro League,False,1,1.0
+2026-12-26,api_football,League,False,4,1.0
+2026-12-26,api_football,Friendlies Clubs,False,1,1.0
