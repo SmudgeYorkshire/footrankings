@@ -8,16 +8,16 @@ Bangor City 1876 FC,-10.0
 Smiltene,9.63
 Osipovichy,-8.42
 KPV-j,-8.4
-AVS,-8.1
+AVS,-8.06
 Kozuv Gevgelija,-7.97
+Newtown AFC,-7.86
 Slonim,7.59
 Araks Ararat,-7.55
-Felgueiras 1932,-7.37
+Felgueiras 1932,-7.39
 Pelister,7.28
 Aktobe Jas,-7.26
 Tartu Welco,-7.07
 Ekibastuz,-6.99
-Newtown AFC,-6.9
 Pietà Hotspurs,-6.82
 Inter Turku II,6.75
 JFK Ventspils,6.7
@@ -26,19 +26,20 @@ Shakhter Soligorsk,-6.27
 Spartak Pleven,-6.26
 Slovan Ljubljana,-6.19
 Mladost Lješkopolje,-6.19
-Newry City AFC,6.19
+Newry City AFC,6.18
 Mogren,-6.07
 Marek,5.83
 Detonit Plachkovica,-5.76
-FC Porto B,-5.66
 Lernayin Artsakh,-5.58
+FC Porto B,-5.56
 Astana II,5.54
 Suduroy,-5.51
 Riga Mariners,-5.46
 Turan Turkistan,-5.44
+Stenhousemuir,-5.44
 Metal Kharkiv,-5.43
-Stenhousemuir,-5.41
 Sportist Svoge,-5.38
+Denbigh Town,5.38
 Ethnikos Achna,5.23
 Sardarapat 2,5.21
 Taraz,5.2
@@ -48,6 +49,7 @@ Be1 NFA,-5.1
 Akademija Pandev,-5.07
 Lokomotiv Kyiv,-5.07
 Cork City,-5.01
+Sheffield Utd,4.93
 FK Rabotnicki,4.9
 Olympia Yerevan,4.73
 Naftagas,-4.72
@@ -56,29 +58,30 @@ Triglav,4.65
 Dekani,4.57
 Ashdod,4.57
 FC Slutsk,4.56
+Holyhead Hotspur,4.52
 Dundela,4.41
 Polemidion,-4.38
-Sheffield Utd,4.38
 Akademiya Ontustik,4.32
 Rops,4.26
 Digenis Morphou,-4.25
-Buckley Town,4.19
-União de Leiria,-4.17
+União de Leiria,-4.24
+Afan Lido,4.19
 Spartakos Kitiou,-4.16
 SKU Amstetten,4.13
+Baglan Dragons,4.09
 Liptovský Mikuláš,-4.02
 Cetatea Suceava,3.96
 Grafičar,3.93
 Inter Bratislava,-3.92
 Tabor Sežana,-3.9
+Armagh City,3.88
 Chernomorets 1919 Burgas,-3.86
-Armagh City,3.85
 Khan Tengri,3.84
-Rhyl,3.79
+Ruthin Town,3.77
+Hull City,-3.75
 Attard,3.73
-Hull City,-3.69
-Holyhead Hotspur,3.67
-Ards,3.66
+Buckley Town,3.69
+Ards,3.68
 Akritas,3.64
 Dren Vrhnika,-3.62
 Nagykanizsai ULE,-3.62
@@ -100,6 +103,7 @@ FK Spartak Zdrepceva KRV,-3.29
 Lovćen,3.29
 Sandviken,3.28
 Sesvete,-3.28
+Aberystwyth Town,3.28
 Viktoriya Mykolaivka,-3.27
 Borac Cacak,-3.27
 Maccabi Kabilio Jaffa,-3.26
@@ -111,19 +115,18 @@ VVV Venlo,3.21
 Iğdır FK,3.21
 Mardin 1969,3.19
 BATE II,3.17
-Loughgall,3.14
+Loughgall,3.17
 Galanta,3.14
 Ústí nad Labem,3.14
-Caerau (Ely),3.09
 Glacis United,3.09
+Pontardawe Town,3.09
 SV Kapfenberg,-3.04
 Suhareka,-3.04
 Prykarpattia,3.03
-Baglan Dragons,3.02
+Ynyshir Albions,3.01
 Sturm Graz II,3.0
 Noah II,3.0
 Grbalj,2.96
-Denbigh Town,2.93
 Jong PSV U21,-2.91
 SKN ST. Polten,2.89
 Slavia Praha II,2.87
@@ -131,54 +134,60 @@ Vanspor FK,-2.86
 Dobrudzha,2.86
 Niki Volos,-2.86
 Žilina II,2.84
+Caersws,2.83
 Bihor Oradea,-2.82
+Rhyl,2.8
 ÍF II,2.8
 Cəbrayıl,-2.79
 Ludogorets II,2.79
 NAC Breda,-2.79
 Banants II,-2.78
 United Nordic,-2.75
-Afan Lido,2.74
+Bala Town,2.74
 Halmstad,2.72
 Shakhter Karagandy,-2.72
 Metaloglobus,2.72
-Caersws,2.72
+Barcelona,2.7
+Arbroath,-2.69
 Slatina,-2.68
 Orebro SK,2.67
+Lincoln,-2.66
 Stade Nyonnais,-2.65
 Kustosija,2.64
-Arbroath,-2.63
+Pontypridd Town,2.64
 WSPG Wels,-2.63
+Porthmadog,2.63
 Iraklis Yerolakkou,2.62
-Lincoln,-2.62
 Beroe,2.61
-Coleraine,-2.58
 SalPa,2.57
 Jong Utrecht,-2.56
-Porthmadog,2.56
-Barcelona,2.56
 CS Dinamo București,-2.55
 Arsenal Česká Lípa,-2.53
-Santa Clara,-2.53
 Arsenal Tula,-2.5
-Bologna,-2.5
+Burnley,-2.5
 Burgos,-2.49
 Jong AZ,-2.49
-Bristol City,-2.49
 Kom,2.46
-Carrick Rangers,2.45
 Helmond Sport,2.44
+Caerphilly Athletic,2.44
 FC Politehnica Timisoara,2.43
+Larne,-2.43
+Bristol City,-2.42
+Coleraine,-2.39
+Bologna,-2.39
 Burreli,-2.39
-Institute,2.39
 Jadran LP,-2.38
 Hanácká,-2.38
-Derby,-2.36
+Derby,-2.34
+Institute,2.32
 AEK Larnaca,-2.32
 SK Poltava,2.32
+Santa Clara,-2.31
 Apollon Pontou,-2.31
 BFA,-2.31
+Carrick Rangers,2.3
 HJK,2.3
+Cardiff,2.3
 Mārupe,2.29
 Moyola Park,2.27
 CSM Satu Mare,-2.25
@@ -188,47 +197,42 @@ OFK Bor 1919,-2.23
 TSC Backa Topola,2.21
 Sogndal,2.2
 Zaqatala,-2.2
-Inverness CT,2.2
+Llanuwchllyn,2.2
 Tatran Prešov,2.18
-Chelsea,2.16
+Inverness CT,2.17
 Hound Dogs,2.16
 Virtus Entella,-2.16
-Arsenal,2.16
-Falkirk,-2.14
 RSC Anderlecht II,-2.14
-Llanuwchllyn,2.14
 Club Brugge,2.14
 FC Fredericia,2.13
+Queen's Park,-2.13
 Atyrau,2.12
 Kauno Žalgiris II,2.12
+Falkirk,-2.1
 Ararat-Armenia,-2.1
-Millwall,-2.09
 Kiryat Yam SC,2.09
 Segesta Sisak,2.09
 College 1975,2.09
+Trethomas Bluebirds,2.09
+Apollon,-2.06
+Holywell Town,2.06
 CS Afumati,2.05
-Cordoba,2.04
-Queen's Park,-2.03
-Larne,-2.01
 Hammarby,2.01
 Jesenice,2.01
 Ulytau,-2.0
 Virtus,-2.0
-Apollon,-2.0
-llanelli AFC,1.99
+Arsenal,1.99
 ŁKS Łódź,1.99
 Glenavon FC,1.98
-Caerphilly Athletic,1.98
+Chelsea,1.93
 Sudtirol,-1.93
-Pontypridd Town,1.93
-Manchester City,1.92
 Dinamo Zagreb U21,-1.92
 Kazincbarcikai,-1.92
 Unia Skierniewice,-1.91
 HNK Cibalia,-1.91
-Lusitânia Lourosa,-1.9
+Athletic Club,1.91
 Victoria Hotspurs,-1.9
-Ruthin Town,1.88
+Lusitânia Lourosa,-1.88
 Santa Lucía,1.88
 Mingəçevir,-1.88
 Padova,-1.88
@@ -236,94 +240,97 @@ Jenis,-1.87
 Osters IF,-1.87
 Torpedo Moskva,-1.87
 Stal Mielec,1.87
-Roma,1.87
-Burnley,-1.86
+Penafiel,-1.86
+Maccabi Haifa,1.86
 Empoli,-1.85
 Seraing United,1.85
-Penafiel,-1.85
-Athletic Club,1.84
+Cardiff Draconians,1.84
+Millwall,-1.81
 Esenler Erokspor,1.81
-Blackburn,-1.81
 Şahdağ,1.81
 Juve Stabia,-1.8
-Liverpool,1.79
-Cardiff,1.79
+Real Madrid,1.8
+Roma,1.78
 K. Lierse S.K.,1.78
 Pogoń Siedlce,-1.78
 Jedinstvo Ub,1.78
 Volga Ulyanovsk,-1.78
 APEA,1.78
-Benfica,1.78
-Holywell Town,1.76
+Cordoba,1.76
 Zeljeznicar,-1.75
 Semendrija 1924,-1.75
 JDFS Alberts,1.75
-Motherwell,-1.75
-Wolves,1.74
-Farense,-1.74
+Manchester City,1.74
 RB Leipzig,1.74
-Ynyshir Albions,1.74
 Sandnes ULF,1.74
+Motherwell,-1.73
+Farense,-1.73
 Mons Calpe,1.73
 Skënderbeu Korçë,-1.73
-Real Madrid,1.72
 Falkenbergs FF,-1.71
 KRC Genk II,-1.71
 Rosenborg,1.7
 Zrinjski,-1.7
 Famalicão,-1.7
+Sporting CP,-1.7
 Lommel,-1.69
 Shakhtar Donetsk,1.68
+Liverpool,1.67
 Polissya II,1.67
-Aberystwyth Town,1.66
 Okzhetpes,1.66
+Benfica,1.65
 Győri ETO,-1.65
+Hapoel Be'er Sheva,1.65
 Vicenza Virtus,-1.64
 Waalwijk,1.64
 Liège,1.64
-Mallorca,-1.62
+Partick,-1.64
+Caerau (Ely),1.63
+Mallorca,-1.63
+Warrenpoint Town,1.63
 KAA Gent II,-1.62
+Raith Rovers,-1.62
+Blackburn,-1.61
 Europa Point,1.61
-Maccabi Haifa,1.6
 Kalmar,1.6
+Eibar,-1.6
+The New Saints,-1.6
 Karmiotissa,-1.59
 Las Palmas,-1.59
 Helsingborg,1.59
 Tiszakecske FC,1.58
 Nõmme United II,1.58
-Bala Town,1.58
-Eibar,-1.58
-Raith Rovers,-1.57
+Real Sociedad,1.58
 Valmiera / BSS,1.57
-Warrenpoint Town,1.57
-Pontardawe Town,1.56
 Lida,1.56
+Guilsfield,1.56
 Roda,1.55
 Budućnost,-1.55
 Schwarz-Weiß Bregenz,1.55
+Llandudno,1.54
+Flint Town United,1.54
 Juvenes / Dogana,-1.53
-Partick,-1.53
 Besëlidhja Lezhë,1.53
-Cambrian United,1.53
 Probiy Horodenka,1.52
 Uni Minsk,1.52
-Dunfermline,1.52
-Hapoel Be'er Sheva,1.52
+Wolves,1.51
 Yelimay,-1.51
+Cambrian United,1.5
 Kaisar Kyzylorda,1.5
-Preston,-1.49
+Cagliari,-1.5
+Barry Town United,-1.5
+Dunfermline,1.49
 Honvéd,1.49
-Metz,-1.49
+Metz,-1.48
 Korabi Peshkopi,-1.48
-Llantwit Major,1.48
 AF Elbasani,-1.47
 Holstein Kiel,1.47
 Stabaek,1.47
-Manchester United,1.47
 Dnepr Mogilev,1.45
 Lechia Gdansk,1.45
 Stade Lausanne-Ouchy,1.45
-Cagliari,-1.45
+Sporting Gijon,1.45
+APOEL,1.45
 Bursaspor,1.44
 Kayserispor,1.44
 Pyunik,-1.44
@@ -331,70 +338,71 @@ Dubočica,1.44
 Bumprom,-1.44
 Hrvace,1.44
 Sparta Praha,1.44
-Internazionale,1.44
-Real Sociedad,1.44
-Sevilla,1.44
 Oviedo,-1.44
-Llandudno,1.44
 Libertas,1.43
-Sporting Gijon,1.43
 Malmö FF,1.43
 Degerfors,1.43
 Manisa F.K.,-1.42
 Astana,-1.42
-Strabane Athletic,1.42
+Brentford,1.42
+Internazionale,1.41
 Konyaspor,1.41
 Mladost Ždralovi,-1.41
 Carrarese,1.41
+Treowen Stars,1.41
 Kallithea,1.4
 Krasnodar,-1.4
 Sardarapat,-1.4
+Sevilla,1.39
 Dinamo Batumi,1.39
 Víkingur Reykjavík,-1.39
-Sunderland,-1.39
 Valladolid,1.38
-Celta de Vigo II,-1.38
-Mold Alexandra,1.38
 hodd,-1.38
-Brentford,1.37
+Coventry City,-1.37
 Ayia Napa,-1.36
+Fiorentina,1.36
+Sunderland,-1.35
+Celta de Vigo II,-1.35
 Mezokovesd-zsory,1.35
 JJK,1.35
 Dubrava Zagreb,1.35
 Hvidovre,-1.35
+Manchester United,1.34
 Kristiansund,1.34
 Petrovac,-1.34
 Sutjeska,-1.34
 Lokomotíva Zvolen,-1.34
 Loznica,-1.34
 Omonia 29is Maiou,-1.34
-Ipswich Town,-1.34
 Wrexham,-1.34
-Sporting CP,-1.34
+Bournemouth,1.34
+Preston,-1.33
 Vora,-1.33
 FC UFA,1.33
 Gil Vicente,-1.33
 Bistrica,-1.32
 Nacional,-1.32
-Castellón,1.31
+Castellón,1.32
+Llantwit Major,1.31
 Anagennisi Karditsas,-1.31
 Pogoń Grod. Mazowiecki,-1.31
 Rapid,1.31
 Bandırmaspor,-1.31
-Bournemouth,1.31
-Nancy,1.3
+llanelli AFC,1.3
 Tre Fiori,-1.3
 Gareji,-1.3
 Baku Sportinq,1.3
+Strabane Athletic,1.29
+Mold Alexandra,1.29
+Nancy,1.29
 Karlovac 1919,1.29
-Torino,-1.29
-Maccabi Tel Aviv,1.28
-Cardiff Draconians,1.28
-APOEL,1.28
-Glentoran,-1.27
+Ipswich Town,-1.28
+Torino,-1.27
 Vysočina Jihlava,-1.27
 NSÍ,-1.27
 Obolon Kyiv,-1.27
+Gresford Athletic,1.27
+Glentoran,-1.26
 Arouca,-1.26
 FC WIL 1900,-1.26
 MEAP Nisou,-1.26
@@ -405,13 +413,18 @@ OLS,-1.26
 Ordabasy,-1.26
 Minija,1.26
 1. FC Nürnberg,1.26
+Newport City,1.26
+Trefelin,1.26
+Maccabi Tel Aviv,1.25
 BKMA II,-1.25
+Monza,-1.25
 Debrecen,1.24
-Trethomas Bluebirds,1.24
 AB Copenhagen,-1.24
 FC Bacau,1.24
 Lions Gibraltar,-1.23
-Portadown,1.23
+Torreense,-1.23
+Southampton,-1.23
+Caernarfon Town,1.23
 Urartu,-1.22
 Elfsborg,1.22
 Transinvest Vilnius,1.22
@@ -420,18 +433,14 @@ Baník Lehota p.Vtáčnikom,1.22
 Kongsvinger,-1.22
 OH Leuven,1.21
 Karvan,1.2
-Coventry City,-1.2
 Parma,-1.2
 Podbrezová,1.2
 Hannover 96,-1.19
 FC Liefering,-1.19
 Molodechno-DYuSSh 4,1.19
 Olympiakos Nicosia,1.19
-The New Saints,-1.19
-Fiorentina,1.18
 Chrobry Głogów,-1.17
 Benevento,1.16
-Portsmouth,-1.16
 Krasava Ypsonas,-1.16
 Iliria Fushë-Krujë,-1.15
 Energie Cottbus,-1.15
@@ -454,48 +463,46 @@ Shirak,1.1
 1. FC Kaiserslautern,1.1
 Krka,1.09
 Borussia Dortmund,-1.09
-West Brom,1.08
+Elche,-1.09
 ASIL Lysi,1.08
 Nordsjælland,1.08
 Minsk,-1.08
 Nõmme Kalju,1.08
 Atmosfera,-1.08
-Monza,-1.08
-Flint Town United,1.07
+Crusaders,-1.08
+Bangor,1.08
 Sirens,-1.07
 San Marino Academy,1.07
 Mgarr United,1.07
 Universitatea Cluj,-1.07
-Crusaders,-1.07
+Feirense,-1.07
 Ajax,1.06
 Zlaté Moravce,-1.06
-Elche,-1.06
-Torreense,-1.05
+Briton Ferry,1.06
 FCI Levadia II,1.05
 Ostersunds FK,1.05
 Fram,1.05
-Tondela,1.05
-Feirense,-1.04
 Feyenoord,1.04
 Fatih Karagümrük,-1.04
+Alverca,-1.04
+West Brom,1.03
 Egnatia Rrogozhinë,-1.03
-Barry Town United,-1.03
 Penya Encarnada,-1.03
 Teplice,-1.03
+Frosinone,1.03
+Tondela,1.02
 Napoli,1.02
 Siroki Brijeg,-1.02
 Deportivo de A Coruña,-1.02
-Alverca,-1.02
 Cremonese,-1.01
 Jonava,-1.01
 Arys,1.01
-Southampton,-1.0
+Venezia,1.01
 Nyíregyháza Spartacus,1.0
 Asane,-1.0
 Paide,-1.0
 Považská Bystrica,1.0
 Slovan Bratislava II,1.0
-Hapoel Petah Tikva,-1.0
 Sandefjord,0.99
 Västerås,-0.99
 Elva,-0.99
@@ -505,13 +512,14 @@ FC Aarau,-0.99
 Fratria,-0.98
 HB Koge,0.98
 Opava,0.98
-Frosinone,0.98
 VfL Osnabrück,-0.97
 Halkanoras,0.97
 Telavi,-0.97
 Oulu,-0.97
 Wacker Innsbruck,0.97
-Linfield,-0.97
+Portsmouth,-0.96
+Cliftonville,0.96
+Ballymena United,0.96
 Annecy,-0.95
 Oddevold,-0.95
 Hegelmann II,0.95
@@ -521,7 +529,7 @@ Van,-0.94
 Opatija,-0.94
 Milsami,-0.94
 Ruch Chorzów,-0.94
-Venezia,0.94
+Paris FC,0.94
 Bayer Leverkusen,0.93
 Bentonit Ijevan,0.93
 Tukums II,0.93
@@ -532,10 +540,12 @@ Noah,-0.92
 Hibernians,-0.92
 Chelyabinsk,0.92
 Vaduz,0.92
-Paris FC,0.92
 Eyüpspor,-0.92
-Cliftonville,0.92
 Žilina,-0.91
+Espanyol,-0.91
+Everton,-0.91
+Cardiff MU,0.91
+Connah's Quay,-0.91
 Tirana,-0.9
 Jong Ajax,-0.9
 Tauras,-0.9
@@ -543,11 +553,14 @@ Pogradeci,0.9
 Neptūną Klaipėda,-0.89
 Torpedo Kutaisi,-0.89
 Ararat,0.89
+Ayr Utd,-0.89
 Popești-Leordeni,0.88
 Szeged 2011,0.88
 Brøndby,0.88
 Epitsentr,0.88
 Vasas,-0.88
+Omonia Nicosia,-0.88
+Hapoel Jerusalem,0.88
 Modena,0.87
 Laktaši,-0.87
 Ekranas,0.87
@@ -558,15 +571,14 @@ Aarhus Fremad,0.87
 Panthrakikos,-0.87
 Dunkerque,-0.87
 Dinamo City,-0.87
-Moreirense,-0.86
 Zebbug Rangers,0.86
 Travnik,-0.86
 Karviná,0.86
 Viktoria Plzeň,-0.86
 Nestos Chrisoupolis,-0.86
-Espanyol,-0.86
 Vllaznia Shkodër,-0.86
-Omonia Nicosia,-0.86
+Portadown,0.85
+Moreirense,-0.85
 Larisa,0.85
 Ararat-Armenia II,0.85
 Moss,0.85
@@ -574,13 +586,13 @@ B68,0.85
 Transinvest 2,0.85
 Třinec,0.85
 OFK Vršac,0.85
+Valencia,-0.85
 Maccabi Ahi Nazareth,0.84
 Bilje,-0.84
 CSF Bălți,-0.84
 Aluminij,-0.84
 BSK Banja Luka,-0.84
 Palermo,-0.84
-Swansea,-0.83
 Puskás,0.83
 Dukla Banská Bystrica,0.83
 Haugesund,0.83
@@ -597,13 +609,11 @@ Dukla Praha,-0.82
 B36 II,0.82
 Slavija,-0.82
 Start,-0.82
-Valencia,-0.82
 Breiðablik,0.81
 Nõmme Kalju II,0.81
 Petržalka,-0.81
 Polonia Warszawa,0.81
-Caernarfon Town,0.81
-Reims,-0.81
+Reims,-0.8
 Ştefăneşti,0.8
 Příbram,-0.8
 Vlašim,-0.8
@@ -618,25 +628,23 @@ Ljungskile SK,0.79
 Real Sireți,0.79
 CSKA Moskva,0.79
 Viking,0.79
+Celtic,0.79
+Stoke City,0.79
 Almeria,-0.78
 Trabzonspor,0.78
 Mantova,0.78
-Gresford Athletic,0.78
 Hapoel Rishon LeZion,0.78
 Jaiyq,-0.78
 Varbergs BoIS FC,0.78
 Rilski Sportist,0.78
 Dynamo Kyiv,-0.78
 Slovan Bratislava,0.78
-Brickfield Rangers,-0.78
-Middlesbrough,0.78
-Everton,-0.77
-Celtic,0.77
 Puszcza Niepołomice,-0.77
 Austria Vienna (Am),-0.77
 Zhetysu,0.77
 Levadiakos,-0.77
 Dundee,-0.77
+Middlesbrough,0.76
 CFR Cluj,-0.76
 Zvijezda Gradačac,0.76
 Elversberg,0.76
@@ -645,30 +653,37 @@ Gyirmot SE,0.75
 Oleksandria,0.75
 Stal Rzeszów,0.75
 Cailungo,0.75
+Crystal Palace,-0.75
+Bolton,-0.75
+Hapoel Petah Tikva,-0.74
 Sarajevo,-0.74
 Metta / LU,0.74
 Cesena,-0.74
 Raal La Louvière,0.74
-Cadiz,-0.73
+Celta de Vigo,0.74
+Racing de Santander,-0.74
+AEK Athens,-0.74
+Linfield,-0.73
 UTA Arad,0.73
 Racing,0.73
-Brighton & Hove Albion,0.72
-Stoke City,0.72
 IFK Varnamo,0.72
 Mladost DG,0.72
-Newport City,0.71
+Ironi Tiberias,-0.72
+Brighton & Hove Albion,0.71
 SCR Altach,-0.71
 Magpies,-0.71
-Celta de Vigo,0.71
-Hapoel Haifa,0.71
-Trefelin,0.71
 KFUM,-0.7
 Tekstilshchik,-0.7
 Spaeri,0.7
 Rodina Moskva,-0.7
 Bodø / Glimt,0.7
 Batman Petrolspor,0.7
-Marítimo,-0.7
+Hapoel Kfar Saba,0.7
+Fulham,-0.7
+Birmingham,0.7
+Charlton,-0.7
+Cadiz,-0.69
+Marítimo,-0.69
 Bodrum FK,0.69
 Enisey,-0.69
 Yantra 2019,-0.69
@@ -679,11 +694,7 @@ Dila,-0.69
 Vejle,0.69
 Fiorentino,0.69
 Hamrun Spartans,-0.69
-Hapoel Kfar Saba,0.69
 Kortrijk,0.69
-Cardiff MU,0.68
-Norwich,0.68
-QPR,0.68
 Kocaelispor,-0.68
 Sopoti Librazhd,-0.68
 Birkirkara,-0.68
@@ -694,42 +705,37 @@ Wexford,0.68
 Orijent 1919,0.68
 Teleoptik,0.68
 Luzern,0.68
-Racing de Santander,-0.67
 Fortuna Sittard,-0.67
 Egersund,0.67
 Hoyvík,0.67
 Galatasaray,0.67
-Fulham,-0.66
 Qarabağ,-0.66
 GKS Katowice,-0.66
 Rudeš,-0.66
 Aalborg,0.65
 Kuressaare,-0.65
-Ayr Utd,-0.65
+Alavés,-0.65
 Clermont Foot,-0.64
 San Giovanni,-0.64
 Karpaty Lviv,0.64
 Nafta,-0.64
 CSKA 1948 Sofia,-0.64
 Beerschot VA,0.64
-Airbus UK,-0.64
-Alavés,-0.64
-Ballymena United,0.63
-Crystal Palace,-0.63
 Antalyaspor,-0.63
 Veres Rivne,-0.63
 Chindia Targoviste,0.63
 Unirea Slobozia,-0.63
-AEK Athens,-0.63
-Treowen Stars,0.62
+Hapoel Haifa,0.62
 Esperança d'Andorra,0.62
 Salzburg,0.62
 Young Boys,0.62
+Tottenham Hotspur,0.62
 FK Vozdovac,-0.61
 Sutjeska Foča,0.61
 Sūduva,0.61
 Kolos Kovalivka II,0.61
-Bangor,0.6
+Genoa,-0.61
+Swansea,-0.6
 Porto,0.6
 FCSB,0.6
 Kharkiv,0.6
@@ -741,11 +747,8 @@ Zbrojovka Brno,-0.6
 Sparta Rotterdam,0.6
 Boulogne,0.6
 Fenerbahçe,0.6
-Olympiakos Piraeus,0.6
-Tottenham Hotspur,0.59
+Sporting CP B,0.6
 Sporting Braga,0.59
-Rio Ave,-0.59
-Sporting CP B,0.59
 Faetano,0.59
 Famos Vojkovići,-0.59
 Malženice,-0.59
@@ -753,9 +756,8 @@ MFK Bytča,0.59
 Radnik Hadžići,-0.59
 Teteks,-0.59
 OB,-0.59
-Carmarthen Town,-0.59
 Sabadell,0.59
-St. Johnstone,-0.58
+Penrhyncoch,0.59
 Patro Eisden,-0.58
 Syunik,0.58
 BKMA,0.58
@@ -766,11 +768,14 @@ Zenit,-0.58
 Grenoble,-0.58
 Zalaegerszeg,-0.58
 İstanbul Başakşehir,0.58
+St. Johnstone,-0.57
 Arezzo,-0.57
 PKKU,-0.57
 Corvinul Hunedoara,0.57
 Sampdoria,0.57
-Watford,-0.56
+Dungannon Swifts,0.57
+Olympiakos Piraeus,0.56
+Rio Ave,-0.56
 Lausanne-Sport,0.56
 Heracles,0.56
 Celje,-0.56
@@ -780,7 +785,6 @@ Levski Sofia,0.56
 LNZ Cherkasy,-0.56
 Paks,-0.56
 Xankəndi FK,0.55
-Nea Salamis,-0.55
 Le Havre,-0.55
 Boluspor,-0.55
 Vaprus,0.55
@@ -788,13 +792,15 @@ IFK Norrkoping,-0.55
 TOŠK Tešanj,-0.55
 Sloga Doboj,0.55
 WSG Tirol,0.55
+Anorthosis,-0.55
 Ried,-0.54
 Finn Harps,0.54
 Nyva Ternopil,0.54
 Radnički Niš,-0.54
 Fakel,-0.54
 Ural,0.54
-Vitória Guimarães,-0.53
+Hapoel Kfar Shalem,0.54
+Nea Salamis,-0.53
 Marko,-0.53
 Cosmos,-0.53
 Shkendija,-0.53
@@ -805,7 +811,6 @@ Pohronie,-0.53
 Legia Warszawa,-0.53
 Domagnano,0.53
 Laval,0.53
-Dungannon Swifts,0.52
 Ironi Modi'in,-0.52
 Nieciecza,0.52
 Naxxar Lions,0.52
@@ -817,9 +822,6 @@ Smorgon,-0.51
 Táborsko,0.51
 Mechelen,-0.51
 Partizani Tirana,-0.51
-Maccabi Netanya,0.51
-Amarante,0.5
-Birmingham,0.5
 Pafos,0.5
 Résidence Walferdange,0.5
 Belasica,-0.5
@@ -830,9 +832,8 @@ Gudja United,-0.5
 Trenčín,0.5
 Hradec Králové,0.5
 Ascoli,-0.5
+Juventus,-0.5
 Teuta Durrës,0.49
-Hapoel Tel Aviv,0.49
-Bolton,-0.49
 Zakynthos,0.49
 Piast Gliwice,-0.49
 Odra Opole,-0.49
@@ -841,10 +842,8 @@ KR,-0.49
 Rostov,-0.49
 DAC 1904,-0.49
 Queen's University,-0.49
-Connah's Quay,-0.48
 Union Saint-Gilloise,0.48
 Aris Limassol,0.48
-Benfica B,-0.48
 Pyrgos 1968,0.48
 Viborg,0.48
 Spartak Kostroma,-0.48
@@ -853,38 +852,38 @@ Tallinna Kalev,0.48
 Omarska,-0.48
 Zlín,0.48
 Botoșani,-0.48
-Kifisia,-0.47
+Amarante,0.47
 Neuchatel Xamax FC,0.47
 Śląsk Wrocław,-0.47
 Skanste,-0.47
 Rudar Prijedor,-0.47
 Tukums,0.47
-Hapoel Kfar Shalem,0.47
-Genoa,-0.47
-AEL,-0.47
+Newcastle United,-0.47
+Udinese,-0.47
+FC Andorra,0.47
 Rapperswil,-0.46
 St.Gallen,-0.46
 Mura,0.46
 Víkingur,0.46
-Lazio,-0.46
 Oriku,-0.46
-Newcastle United,-0.45
+Eldense,0.46
+Maccabi Netanya,0.45
 Tenerife,-0.45
 NEC,-0.45
 Prishtina e Re,-0.45
 Kryvbas KR,-0.45
 Vålerenga,-0.45
 Prishtina,-0.45
-Eldense,0.45
+Nottingham Forest,-0.45
 ADO Den Haag,0.44
 Sirius,0.44
 IK brage,0.44
 KuPS Akatemia,0.44
 Koper,-0.44
 Brann,0.44
-Livingston,0.44
-Beitar Jerusalem,0.44
-Juventus,-0.43
+QPR,0.43
+Hapoel Tel Aviv,0.43
+Kifisia,-0.43
 Bylis,-0.43
 Hamburger SV,-0.43
 Iberia 1999,0.43
@@ -898,19 +897,17 @@ Gomel II,0.43
 Kozarmisleny FC,-0.43
 CSKA Sofia II,0.43
 Amed,0.42
-Ironi Tiberias,-0.42
 Emmen,0.42
 Zira,-0.42
 Osijek,-0.42
 Almere City FC,0.42
 Maccabi Herzliya,-0.42
-Guilsfield,-0.42
 Raków Częstochowa,0.42
 Rīgas FS II,-0.42
 Grobiņa,0.42
 Zemplín Michalovce,-0.42
 Den Bosch,0.42
-Udinese,-0.42
+AEL,-0.41
 MOIK,0.41
 PAOK II,-0.41
 Etar Veliko Tarnovo,0.41
@@ -918,7 +915,6 @@ Dinamo Makhachkala,-0.41
 Vushtrria,-0.41
 Wisła Kraków,0.41
 Zulte Waregem,-0.4
-Villarreal,-0.4
 Dinamo Zagreb,0.4
 LASK,0.4
 Metalul Buzău,-0.4
@@ -926,13 +922,12 @@ Valur,0.4
 Super Nova 2,0.4
 Niva,0.4
 Hapoel Afula,0.4
-Nice,0.4
-Anorthosis,-0.4
-Haverfordwest County,0.39
+Vitória Guimarães,-0.39
+Benfica B,-0.39
+Nice,0.39
 Varaždin,-0.39
 Neftçi,0.39
 Asteras Tripolis II,-0.39
-Bnei Yehuda,-0.39
 AGF,0.39
 Vittoriosa Stars,0.39
 Hobro,-0.39
@@ -941,8 +936,7 @@ Auda,-0.39
 Akron,-0.39
 Excelsior Virton,0.39
 Le Mans,-0.39
-Limavady United,-0.38
-Charlton,-0.38
+Livingston,0.38
 Pendikspor,-0.38
 Kolos Kovalivka,-0.38
 Rotor Volgograd,-0.38
@@ -951,7 +945,8 @@ FK Majevica Lopare,-0.38
 Mačva Šabac,-0.38
 Mondorf-les-Bains,0.38
 Hellas Verona,0.38
-Real Betis,0.37
+Real Betis,0.38
+Aberdeen,0.38
 Sporting Hasselt,0.37
 Servette,-0.37
 Gorno Lisiče,0.37
@@ -960,16 +955,17 @@ Hegelmann,-0.37
 Lokomotiv Sofia 1929,0.37
 Freiburg,0.37
 Standard Liège,0.37
-Rayo Vallecano,0.36
+Rangers,0.37
+Watford,-0.36
+Lazio,-0.36
 Europa,0.36
 Étoile Carouge,0.36
 Jablonec,-0.36
 Dordrecht,-0.36
 Istra 1961,0.36
-Aberdeen,0.35
-Rangers,0.35
+Villarreal,-0.35
+Rayo Vallecano,0.35
 Göztepe,-0.35
-Nottingham Forest,-0.35
 Midtjylland,0.35
 Dinamo Tbilisi,0.35
 GIF Sundsvall,-0.35
@@ -977,14 +973,12 @@ FC jazz,0.35
 Víkingur II,-0.35
 Murata,0.35
 PAU,0.35
-FC Andorra,0.35
-Briton Ferry,0.34
 PSV,0.34
 Norrby IF,-0.34
 Ogre United,0.34
+Lecce,-0.34
 CSKA Sofia,0.33
 Sabah,-0.33
-Leganes,-0.33
 Petrolul 52,-0.33
 Vardar Skopje,-0.33
 CSM Ramnicu Valcea,0.33
@@ -1003,9 +997,9 @@ Brinje Grosuplje,0.32
 Miedz Legnica,-0.32
 CSA Steaua Bucureşti,0.32
 Levante,-0.32
-Ammanford,0.32
 Besa Kavajë,0.32
-Hapoel Jerusalem,0.31
+Norwich,0.31
+Leganes,-0.31
 Pennarossa,0.31
 Jagiellonia Białystok,-0.31
 Concordia,-0.31
@@ -1018,6 +1012,8 @@ Inhulets,0.31
 Kastrioti Krujë,0.31
 Panserraikos,0.31
 Rapid București,-0.31
+Auxerre,-0.31
+Carmarthen Town,0.3
 Dumbrăviţa,-0.3
 Vojvodina,0.3
 Vitez,0.3
@@ -1026,11 +1022,10 @@ Sheriff,-0.3
 Dunav Ot Ruse,-0.3
 Heerenveen,0.3
 Montpellier,-0.3
-Aston Villa,-0.3
+Heart of Midlothian,-0.3
 Catanzaro,-0.29
 Werder Bremen,0.29
 Sion,0.29
-Auxerre,-0.29
 Ellas Syros,-0.29
 Gandzasar,0.29
 Bravo,-0.29
@@ -1039,9 +1034,12 @@ Meshakhte,-0.29
 Derry City,0.29
 NSÍ II,0.29
 HNK Gorica,0.29
-Lille,-0.29
 Eintracht Braunschweig,0.29
-Hapoel Ramat Gan,-0.29
+Portimonense,0.29
+Estrela,0.29
+Aston Villa,-0.28
+Lille,-0.28
+Hapoel Ramat Gan,-0.28
 Sporting Charleroi,0.28
 Újpest,0.28
 Erzurumspor FK,-0.28
@@ -1052,7 +1050,8 @@ HB,0.28
 BATE,0.28
 Lynx,0.28
 Argeș,-0.28
-Portimonense,0.28
+Chaves,-0.28
+Limavady United,-0.27
 Keçiörengücü,-0.27
 Kafr Qasim,-0.27
 Balzan,0.27
@@ -1065,11 +1064,9 @@ Widzew Łódź,-0.27
 Bukovyna,0.27
 Kairat,-0.27
 Grasshoppers,-0.27
-Heart of Midlothian,-0.27
+Getafe,-0.27
 Sint-Truiden,0.26
-Morton,0.26
 Gaziantep FK,0.26
-Getafe,-0.26
 Górnik Zabrze,0.26
 Sileks,0.26
 Napredak,-0.26
@@ -1080,7 +1077,6 @@ Dacia-Buiucani,0.26
 Polissya,-0.26
 Samsunspor,-0.26
 İmişli,0.26
-Lecce,-0.26
 Gençlerbirliği,-0.25
 Twente,0.25
 Zurrieq,0.25
@@ -1110,7 +1106,6 @@ Akhmat Grozny,-0.24
 Baník Ostrava,-0.24
 Atalanta,0.24
 Kasımpaşa,-0.24
-Málaga,-0.24
 Cercle Brugge,-0.24
 Olympiakos Piraeus II,0.23
 Maccabi Kiryat Gat,0.23
@@ -1126,7 +1121,7 @@ Baranovichi,0.23
 Etzella Ettelbrück,0.23
 Mosta,-0.23
 Zorya,0.23
-Estrela,0.23
+Málaga,-0.22
 KuPS,-0.22
 FC BW Linz,0.22
 Zabbar St. Patrick,-0.22
@@ -1141,9 +1136,10 @@ Komárno,-0.22
 Go Ahead Eagles,-0.22
 Hertha BSC,-0.22
 Sassuolo,0.22
-Chaves,-0.21
+PAOK,-0.22
+Osasuna,-0.22
+Ironi Kiryat Shmona,0.22
 Casa Pia,-0.21
-PAOK,-0.21
 Sarıyer,0.21
 Slaven Koprivnica,-0.21
 PAEEK,-0.21
@@ -1161,7 +1157,6 @@ Sporting Escaldes,-0.2
 Eintracht Frankfurt,-0.2
 Qəbələ,-0.2
 SV Darmstadt 98,-0.2
-Osasuna,-0.19
 Zagłębie Lubin,0.19
 Fredrikstad,0.19
 Pardubice,0.19
@@ -1182,7 +1177,8 @@ Dukagjini,0.18
 Vitesse,-0.18
 Alanyaspor,-0.18
 Académico de Viseu,-0.18
-Olympique Lyonnais,0.17
+Olympique Lyonnais,0.18
+Hapoel Acre,-0.18
 St Joseph's,0.17
 Folgore,-0.17
 Muğlaspor,0.17
@@ -1194,9 +1190,7 @@ Randers,-0.17
 Bokelj,0.17
 Arsenal Tivat,-0.17
 Toulouse,0.17
-Milan,0.17
 Westerlo,-0.17
-St. Mirren,-0.16
 Araz Naxçivan,-0.16
 Thun,0.16
 Avellino,0.16
@@ -1211,9 +1205,9 @@ Arka Gdynia,0.16
 Austria Lustenau,0.16
 Čelik,0.16
 St. Andrews,0.16
+Annagh United,0.16
 FC Volendam,-0.15
 1. FC Heidenheim,-0.15
-Annagh United,0.15
 Panionios,-0.15
 Ferencváros,-0.15
 Sarpsborg 08,-0.15
@@ -1223,14 +1217,15 @@ Primorje,-0.15
 St Patrick's Athletic,0.15
 Neman Grodno,0.15
 Tarxien Rainbows,0.15
-Penrhyncoch,0.15
 Köln,-0.15
-Atromitos,-0.15
+Club Brugge II,0.15
+Colwyn Bay,0.15
+Real Sociedad II,-0.15
+Beitar Jerusalem,0.14
 Şimal,-0.14
 Girona,-0.14
 Safa,0.14
 Cambuur,0.14
-Olympique Marseille,-0.14
 Dynamo Dresden,0.14
 Casa de Portugal,0.14
 Floridsdorfer AC,-0.14
@@ -1242,9 +1237,10 @@ Rumelange,0.14
 Kolkheti Poti,0.14
 Riga FC II,0.14
 Sturm Graz,0.14
-Hibernian,0.14
+Airbus UK,-0.13
+Bnei Yehuda,-0.13
+Olympique Marseille,-0.13
 OFI,-0.13
-Albacete,-0.13
 Laçi,-0.13
 Lech Poznań,-0.13
 De Graafschap,-0.13
@@ -1264,6 +1260,8 @@ Austria Wien,-0.13
 Marsaxlokk,-0.13
 Artis Brno,0.13
 Dinamo București,0.13
+Aris,-0.13
+Albacete,-0.12
 Lugano,-0.12
 Borac Banja Luka,0.12
 SpVgg Greuther Fürth,0.12
@@ -1281,9 +1279,8 @@ Beltinci,0.12
 Ballkani,-0.12
 Arminia Bielefeld,0.12
 Hajduk Split,-0.12
-Kilmarnock,0.11
+Estoril,-0.12
 Riga,-0.11
-Francs Borains,-0.11
 Wolfsberger AC,-0.11
 Bohemians 1905,0.11
 Motor Lublin,0.11
@@ -1301,9 +1298,9 @@ Velez,-0.11
 Angers SCO,-0.11
 Asteras Tripolis,-0.11
 Kalamata,-0.11
-Leixoes,-0.1
+Lorient,0.11
+Morton,0.1
 Gent,0.1
-Aris,-0.1
 Ballinamallard United,0.1
 Partizan,0.1
 Kauno Žalgiris,-0.1
@@ -1318,4 +1315,4 @@ Drogheda United,0.1
 Ružomberok,0.1
 Utrecht,-0.1
 Dijon,-0.1
-Estoril,-0.1
+Penybont,-0.1
